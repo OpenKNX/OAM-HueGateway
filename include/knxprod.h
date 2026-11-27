@@ -19,7 +19,7 @@
 #define MAIN_FirmwareName "Hue Gateway (Beta)"
 #define MAIN_OpenKnxId 0xAD
 #define MAIN_ApplicationNumber 2
-#define MAIN_ApplicationVersion 16
+#define MAIN_ApplicationVersion 17
 #define MAIN_ApplicationEncoding iso-8859-15
 #define MAIN_ParameterSize 40147
 #define MAIN_MaxKoNumber 1527
@@ -28,7 +28,7 @@
 #define NET_ModuleVersion 8
 #define UCT_ModuleVersion 6
 #define LMG_ModuleVersion 4
-#define HUE_ModuleVersion 10
+#define HUE_ModuleVersion 11
 #define LOG_ModuleVersion 69
 #define FCB_ModuleVersion 11
 // Parameter with single occurrence
@@ -2407,6 +2407,9 @@
 #define HUE_HUEPairingWindow                    15453      // uint8_t
 #define HUE_HUESwitchOnTransitionSec            16459      // uint8_t
 #define HUE_HUESwitchOffTransitionSec           16460      // uint8_t
+#define HUE_HUESoftOffRestore                   17136      // 1 Bit, Bit 6
+#define     HUE_HUESoftOffRestoreMask 0x40
+#define     HUE_HUESoftOffRestoreShift 6
 #define HUE_HUEChannelCount                     15452      // uint8_t
 #define HUE_HUEHueScene1RID                     16816      // char*, 40 Byte
 #define     HUE_HUEHueScene1RIDLength 40
@@ -2443,6 +2446,8 @@
 #define ParamHUE_HUESwitchOnTransitionSec            (knx.paramByte(HUE_HUESwitchOnTransitionSec))
 // Ausschaltgeschwindigkeit
 #define ParamHUE_HUESwitchOffTransitionSec           (knx.paramByte(HUE_HUESwitchOffTransitionSec))
+// 1 % nach weichem Ausschalten korrigieren
+#define ParamHUE_HUESoftOffRestore                   ((bool)(knx.paramByte(HUE_HUESoftOffRestore) & HUE_HUESoftOffRestoreMask))
 // Verfügbare Kanäle
 #define ParamHUE_HUEChannelCount                     (knx.paramByte(HUE_HUEChannelCount))
 // Hue Szene 1 RID

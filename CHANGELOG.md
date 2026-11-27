@@ -2,6 +2,15 @@
 
 Alle wesentlichen Änderungen am OpenKNX Hue Gateway Applikationsprodukt werden in dieser Datei dokumentiert.
 
+## [1.1] - 2026-11-27 — Philips Hue 0.11
+
+### Geändert
+- OFM-HueGateway 0.11: dauerhafte Verbindung zur Bridge, Helligkeitsstatus für Lampen, Räume und Zonen, gemerkte Helligkeit übersteht einen Neustart, neue Option „1 % nach weichem Ausschalten korrigieren“ (Details im CHANGELOG des Moduls).
+- `ApplicationVersion` von `1.0` auf `1.1` erhöht, `HUE_VerifyVersion` auf `0.11`.
+
+### Hinweis
+- Neuer Parameter im Bereich Philips Hue. Nach dem Applikations-Update in der ETS ist ein Download nötig.
+
 ## [1.0] - 2026-11-19 — 64 Hue-Kanäle
 
 ### Geändert
