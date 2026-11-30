@@ -2,6 +2,16 @@
 
 Alle wesentlichen Änderungen am OpenKNX Hue Gateway Applikationsprodukt werden in dieser Datei dokumentiert.
 
+## [1.2] - 2026-11-30 — Lichtmanager 0.5
+
+### Geändert
+- OFM-LightManager 0.5: Farbtemperatur der Stützpunkte von 1000 bis 20000 K, Helligkeit in 0,01-%-Schritten (Kommazahl in der ETS), neues KO „Status-Soll-Helligkeit (0,01 %)“ (DPT 8.010) je Lichtmanager und wählbarer Übergang zwischen Stützpunkten („Linear“ oder „An die Wahrnehmung angepasst“). Details im CHANGELOG des Moduls.
+- `ApplicationVersion` von `1.1` auf `1.2` erhöht, `LMG_VerifyVersion` auf `0.5`.
+
+### Hinweis
+- Das Speicherlayout der Lichtmanager hat sich geändert. Die ETS übernimmt die Werte beim Applikations-Update. Danach Firmware und Applikation aus demselben Release aufspielen und das Gerät vollständig programmieren.
+- Die KO-Nummern bleiben unverändert.
+
 ## [1.1] - 2026-11-27 — Philips Hue 0.11
 
 ### Geändert

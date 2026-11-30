@@ -19,15 +19,15 @@
 #define MAIN_FirmwareName "Hue Gateway (Beta)"
 #define MAIN_OpenKnxId 0xAD
 #define MAIN_ApplicationNumber 2
-#define MAIN_ApplicationVersion 17
+#define MAIN_ApplicationVersion 18
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 40147
+#define MAIN_ParameterSize 42083
 #define MAIN_MaxKoNumber 1527
 #define MAIN_OrderNumber "OpenKNX-SR-HUE"
 #define BASE_ModuleVersion 25
 #define NET_ModuleVersion 8
 #define UCT_ModuleVersion 6
-#define LMG_ModuleVersion 4
+#define LMG_ModuleVersion 5
 #define HUE_ModuleVersion 11
 #define LOG_ModuleVersion 69
 #define FCB_ModuleVersion 11
@@ -352,7 +352,7 @@
 
 // Parameter per channel
 #define LMG_ParamBlockOffset 1359
-#define LMG_ParamBlockSize 879
+#define LMG_ParamBlockSize 1000
 #define LMG_ParamCalcIndex(index) (index + LMG_ParamBlockOffset + _channelIndex * LMG_ParamBlockSize)
 
 #define LMG_CHAdaptiveActiveMode                170      // 8 Bits, Bit 7-0
@@ -585,555 +585,561 @@
 #define LMG_CHP1_SP1_ClampHour                  326      // 8 Bits, Bit 7-0
 #define LMG_CHP1_SP1_ClampMinute                327      // 8 Bits, Bit 7-0
 #define LMG_CHP1_SP1_Kelvin                     328      // uint16_t
-#define LMG_CHP1_SP1_Brightness                 330      // uint8_t
-#define LMG_CHP1_SP1_ExtColorTempMode           331      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP1_ExtMixPercent              332      // uint8_t
-#define LMG_CHP1_SP2_Active                     333      // 1 Bit, Bit 7
+#define LMG_CHP1_SP1_Brightness                 330      // float (4 Byte)
+#define LMG_CHP1_SP1_ExtColorTempMode           334      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP1_ExtMixPercent              335      // uint8_t
+#define LMG_CHP1_SP2_Active                     336      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP2_ActiveMask 0x80
 #define     LMG_CHP1_SP2_ActiveShift 7
-#define LMG_CHP1_SP2_AnchorType                 334      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_Hour                       335      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_Minute                     336      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_OffsetMinutes              337      // int16_t
-#define LMG_CHP1_SP2_ClampMode                  339      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_ClampHour                  340      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_ClampMinute                341      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_Kelvin                     342      // uint16_t
-#define LMG_CHP1_SP2_Brightness                 344      // uint8_t
-#define LMG_CHP1_SP2_ExtColorTempMode           345      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP2_ExtMixPercent              346      // uint8_t
-#define LMG_CHP1_SP3_Active                     347      // 1 Bit, Bit 7
+#define LMG_CHP1_SP2_AnchorType                 337      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_Hour                       338      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_Minute                     339      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_OffsetMinutes              340      // int16_t
+#define LMG_CHP1_SP2_ClampMode                  342      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_ClampHour                  343      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_ClampMinute                344      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_Kelvin                     345      // uint16_t
+#define LMG_CHP1_SP2_Brightness                 347      // float (4 Byte)
+#define LMG_CHP1_SP2_ExtColorTempMode           351      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP2_ExtMixPercent              352      // uint8_t
+#define LMG_CHP1_SP3_Active                     353      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP3_ActiveMask 0x80
 #define     LMG_CHP1_SP3_ActiveShift 7
-#define LMG_CHP1_SP3_AnchorType                 348      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_Hour                       349      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_Minute                     350      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_OffsetMinutes              351      // int16_t
-#define LMG_CHP1_SP3_ClampMode                  353      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_ClampHour                  354      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_ClampMinute                355      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_Kelvin                     356      // uint16_t
-#define LMG_CHP1_SP3_Brightness                 358      // uint8_t
-#define LMG_CHP1_SP3_ExtColorTempMode           359      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP3_ExtMixPercent              360      // uint8_t
-#define LMG_CHP1_SP4_Active                     361      // 1 Bit, Bit 7
+#define LMG_CHP1_SP3_AnchorType                 354      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_Hour                       355      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_Minute                     356      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_OffsetMinutes              357      // int16_t
+#define LMG_CHP1_SP3_ClampMode                  359      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_ClampHour                  360      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_ClampMinute                361      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_Kelvin                     362      // uint16_t
+#define LMG_CHP1_SP3_Brightness                 364      // float (4 Byte)
+#define LMG_CHP1_SP3_ExtColorTempMode           368      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP3_ExtMixPercent              369      // uint8_t
+#define LMG_CHP1_SP4_Active                     370      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP4_ActiveMask 0x80
 #define     LMG_CHP1_SP4_ActiveShift 7
-#define LMG_CHP1_SP4_AnchorType                 362      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_Hour                       363      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_Minute                     364      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_OffsetMinutes              365      // int16_t
-#define LMG_CHP1_SP4_ClampMode                  367      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_ClampHour                  368      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_ClampMinute                369      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_Kelvin                     370      // uint16_t
-#define LMG_CHP1_SP4_Brightness                 372      // uint8_t
-#define LMG_CHP1_SP4_ExtColorTempMode           373      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP4_ExtMixPercent              374      // uint8_t
-#define LMG_CHP1_SP5_Active                     375      // 1 Bit, Bit 7
+#define LMG_CHP1_SP4_AnchorType                 371      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_Hour                       372      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_Minute                     373      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_OffsetMinutes              374      // int16_t
+#define LMG_CHP1_SP4_ClampMode                  376      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_ClampHour                  377      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_ClampMinute                378      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_Kelvin                     379      // uint16_t
+#define LMG_CHP1_SP4_Brightness                 381      // float (4 Byte)
+#define LMG_CHP1_SP4_ExtColorTempMode           385      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP4_ExtMixPercent              386      // uint8_t
+#define LMG_CHP1_SP5_Active                     387      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP5_ActiveMask 0x80
 #define     LMG_CHP1_SP5_ActiveShift 7
-#define LMG_CHP1_SP5_AnchorType                 376      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_Hour                       377      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_Minute                     378      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_OffsetMinutes              379      // int16_t
-#define LMG_CHP1_SP5_ClampMode                  381      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_ClampHour                  382      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_ClampMinute                383      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_Kelvin                     384      // uint16_t
-#define LMG_CHP1_SP5_Brightness                 386      // uint8_t
-#define LMG_CHP1_SP5_ExtColorTempMode           387      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP5_ExtMixPercent              388      // uint8_t
-#define LMG_CHP1_SP6_Active                     389      // 1 Bit, Bit 7
+#define LMG_CHP1_SP5_AnchorType                 388      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_Hour                       389      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_Minute                     390      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_OffsetMinutes              391      // int16_t
+#define LMG_CHP1_SP5_ClampMode                  393      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_ClampHour                  394      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_ClampMinute                395      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_Kelvin                     396      // uint16_t
+#define LMG_CHP1_SP5_Brightness                 398      // float (4 Byte)
+#define LMG_CHP1_SP5_ExtColorTempMode           402      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP5_ExtMixPercent              403      // uint8_t
+#define LMG_CHP1_SP6_Active                     404      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP6_ActiveMask 0x80
 #define     LMG_CHP1_SP6_ActiveShift 7
-#define LMG_CHP1_SP6_AnchorType                 390      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_Hour                       391      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_Minute                     392      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_OffsetMinutes              393      // int16_t
-#define LMG_CHP1_SP6_ClampMode                  395      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_ClampHour                  396      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_ClampMinute                397      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_Kelvin                     398      // uint16_t
-#define LMG_CHP1_SP6_Brightness                 400      // uint8_t
-#define LMG_CHP1_SP6_ExtColorTempMode           401      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP6_ExtMixPercent              402      // uint8_t
-#define LMG_CHP1_SP7_Active                     403      // 1 Bit, Bit 7
+#define LMG_CHP1_SP6_AnchorType                 405      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_Hour                       406      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_Minute                     407      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_OffsetMinutes              408      // int16_t
+#define LMG_CHP1_SP6_ClampMode                  410      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_ClampHour                  411      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_ClampMinute                412      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_Kelvin                     413      // uint16_t
+#define LMG_CHP1_SP6_Brightness                 415      // float (4 Byte)
+#define LMG_CHP1_SP6_ExtColorTempMode           419      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP6_ExtMixPercent              420      // uint8_t
+#define LMG_CHP1_SP7_Active                     421      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP7_ActiveMask 0x80
 #define     LMG_CHP1_SP7_ActiveShift 7
-#define LMG_CHP1_SP7_AnchorType                 404      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_Hour                       405      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_Minute                     406      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_OffsetMinutes              407      // int16_t
-#define LMG_CHP1_SP7_ClampMode                  409      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_ClampHour                  410      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_ClampMinute                411      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_Kelvin                     412      // uint16_t
-#define LMG_CHP1_SP7_Brightness                 414      // uint8_t
-#define LMG_CHP1_SP7_ExtColorTempMode           415      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP7_ExtMixPercent              416      // uint8_t
-#define LMG_CHP1_SP8_Active                     417      // 1 Bit, Bit 7
+#define LMG_CHP1_SP7_AnchorType                 422      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_Hour                       423      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_Minute                     424      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_OffsetMinutes              425      // int16_t
+#define LMG_CHP1_SP7_ClampMode                  427      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_ClampHour                  428      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_ClampMinute                429      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_Kelvin                     430      // uint16_t
+#define LMG_CHP1_SP7_Brightness                 432      // float (4 Byte)
+#define LMG_CHP1_SP7_ExtColorTempMode           436      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP7_ExtMixPercent              437      // uint8_t
+#define LMG_CHP1_SP8_Active                     438      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP8_ActiveMask 0x80
 #define     LMG_CHP1_SP8_ActiveShift 7
-#define LMG_CHP1_SP8_AnchorType                 418      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_Hour                       419      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_Minute                     420      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_OffsetMinutes              421      // int16_t
-#define LMG_CHP1_SP8_ClampMode                  423      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_ClampHour                  424      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_ClampMinute                425      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_Kelvin                     426      // uint16_t
-#define LMG_CHP1_SP8_Brightness                 428      // uint8_t
-#define LMG_CHP1_SP8_ExtColorTempMode           429      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP8_ExtMixPercent              430      // uint8_t
-#define LMG_CHP1_SP9_Active                     431      // 1 Bit, Bit 7
+#define LMG_CHP1_SP8_AnchorType                 439      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_Hour                       440      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_Minute                     441      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_OffsetMinutes              442      // int16_t
+#define LMG_CHP1_SP8_ClampMode                  444      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_ClampHour                  445      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_ClampMinute                446      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_Kelvin                     447      // uint16_t
+#define LMG_CHP1_SP8_Brightness                 449      // float (4 Byte)
+#define LMG_CHP1_SP8_ExtColorTempMode           453      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP8_ExtMixPercent              454      // uint8_t
+#define LMG_CHP1_SP9_Active                     455      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP9_ActiveMask 0x80
 #define     LMG_CHP1_SP9_ActiveShift 7
-#define LMG_CHP1_SP9_AnchorType                 432      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_Hour                       433      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_Minute                     434      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_OffsetMinutes              435      // int16_t
-#define LMG_CHP1_SP9_ClampMode                  437      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_ClampHour                  438      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_ClampMinute                439      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_Kelvin                     440      // uint16_t
-#define LMG_CHP1_SP9_Brightness                 442      // uint8_t
-#define LMG_CHP1_SP9_ExtColorTempMode           443      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP9_ExtMixPercent              444      // uint8_t
-#define LMG_CHP1_SP10_Active                    445      // 1 Bit, Bit 7
+#define LMG_CHP1_SP9_AnchorType                 456      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_Hour                       457      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_Minute                     458      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_OffsetMinutes              459      // int16_t
+#define LMG_CHP1_SP9_ClampMode                  461      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_ClampHour                  462      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_ClampMinute                463      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_Kelvin                     464      // uint16_t
+#define LMG_CHP1_SP9_Brightness                 466      // float (4 Byte)
+#define LMG_CHP1_SP9_ExtColorTempMode           470      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP9_ExtMixPercent              471      // uint8_t
+#define LMG_CHP1_SP10_Active                    472      // 1 Bit, Bit 7
 #define     LMG_CHP1_SP10_ActiveMask 0x80
 #define     LMG_CHP1_SP10_ActiveShift 7
-#define LMG_CHP1_SP10_AnchorType                446      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_Hour                      447      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_Minute                    448      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_OffsetMinutes             449      // int16_t
-#define LMG_CHP1_SP10_ClampMode                 451      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_ClampHour                 452      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_ClampMinute               453      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_Kelvin                    454      // uint16_t
-#define LMG_CHP1_SP10_Brightness                456      // uint8_t
-#define LMG_CHP1_SP10_ExtColorTempMode          457      // 8 Bits, Bit 7-0
-#define LMG_CHP1_SP10_ExtMixPercent             458      // uint8_t
-#define LMG_CHP2_SP1_Active                     459      // 1 Bit, Bit 7
+#define LMG_CHP1_SP10_AnchorType                473      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_Hour                      474      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_Minute                    475      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_OffsetMinutes             476      // int16_t
+#define LMG_CHP1_SP10_ClampMode                 478      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_ClampHour                 479      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_ClampMinute               480      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_Kelvin                    481      // uint16_t
+#define LMG_CHP1_SP10_Brightness                483      // float (4 Byte)
+#define LMG_CHP1_SP10_ExtColorTempMode          487      // 8 Bits, Bit 7-0
+#define LMG_CHP1_SP10_ExtMixPercent             488      // uint8_t
+#define LMG_CHP2_SP1_Active                     489      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP1_ActiveMask 0x80
 #define     LMG_CHP2_SP1_ActiveShift 7
-#define LMG_CHP2_SP1_AnchorType                 460      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_Hour                       461      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_Minute                     462      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_OffsetMinutes              463      // int16_t
-#define LMG_CHP2_SP1_ClampMode                  465      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_ClampHour                  466      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_ClampMinute                467      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_Kelvin                     468      // uint16_t
-#define LMG_CHP2_SP1_Brightness                 470      // uint8_t
-#define LMG_CHP2_SP1_ExtColorTempMode           471      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP1_ExtMixPercent              472      // uint8_t
-#define LMG_CHP2_SP2_Active                     473      // 1 Bit, Bit 7
+#define LMG_CHP2_SP1_AnchorType                 490      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_Hour                       491      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_Minute                     492      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_OffsetMinutes              493      // int16_t
+#define LMG_CHP2_SP1_ClampMode                  495      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_ClampHour                  496      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_ClampMinute                497      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_Kelvin                     498      // uint16_t
+#define LMG_CHP2_SP1_Brightness                 500      // float (4 Byte)
+#define LMG_CHP2_SP1_ExtColorTempMode           504      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP1_ExtMixPercent              505      // uint8_t
+#define LMG_CHP2_SP2_Active                     506      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP2_ActiveMask 0x80
 #define     LMG_CHP2_SP2_ActiveShift 7
-#define LMG_CHP2_SP2_AnchorType                 474      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_Hour                       475      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_Minute                     476      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_OffsetMinutes              477      // int16_t
-#define LMG_CHP2_SP2_ClampMode                  479      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_ClampHour                  480      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_ClampMinute                481      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_Kelvin                     482      // uint16_t
-#define LMG_CHP2_SP2_Brightness                 484      // uint8_t
-#define LMG_CHP2_SP2_ExtColorTempMode           485      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP2_ExtMixPercent              486      // uint8_t
-#define LMG_CHP2_SP3_Active                     487      // 1 Bit, Bit 7
+#define LMG_CHP2_SP2_AnchorType                 507      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_Hour                       508      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_Minute                     509      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_OffsetMinutes              510      // int16_t
+#define LMG_CHP2_SP2_ClampMode                  512      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_ClampHour                  513      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_ClampMinute                514      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_Kelvin                     515      // uint16_t
+#define LMG_CHP2_SP2_Brightness                 517      // float (4 Byte)
+#define LMG_CHP2_SP2_ExtColorTempMode           521      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP2_ExtMixPercent              522      // uint8_t
+#define LMG_CHP2_SP3_Active                     523      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP3_ActiveMask 0x80
 #define     LMG_CHP2_SP3_ActiveShift 7
-#define LMG_CHP2_SP3_AnchorType                 488      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_Hour                       489      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_Minute                     490      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_OffsetMinutes              491      // int16_t
-#define LMG_CHP2_SP3_ClampMode                  493      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_ClampHour                  494      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_ClampMinute                495      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_Kelvin                     496      // uint16_t
-#define LMG_CHP2_SP3_Brightness                 498      // uint8_t
-#define LMG_CHP2_SP3_ExtColorTempMode           499      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP3_ExtMixPercent              500      // uint8_t
-#define LMG_CHP2_SP4_Active                     501      // 1 Bit, Bit 7
+#define LMG_CHP2_SP3_AnchorType                 524      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_Hour                       525      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_Minute                     526      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_OffsetMinutes              527      // int16_t
+#define LMG_CHP2_SP3_ClampMode                  529      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_ClampHour                  530      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_ClampMinute                531      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_Kelvin                     532      // uint16_t
+#define LMG_CHP2_SP3_Brightness                 534      // float (4 Byte)
+#define LMG_CHP2_SP3_ExtColorTempMode           538      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP3_ExtMixPercent              539      // uint8_t
+#define LMG_CHP2_SP4_Active                     540      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP4_ActiveMask 0x80
 #define     LMG_CHP2_SP4_ActiveShift 7
-#define LMG_CHP2_SP4_AnchorType                 502      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_Hour                       503      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_Minute                     504      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_OffsetMinutes              505      // int16_t
-#define LMG_CHP2_SP4_ClampMode                  507      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_ClampHour                  508      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_ClampMinute                509      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_Kelvin                     510      // uint16_t
-#define LMG_CHP2_SP4_Brightness                 512      // uint8_t
-#define LMG_CHP2_SP4_ExtColorTempMode           513      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP4_ExtMixPercent              514      // uint8_t
-#define LMG_CHP2_SP5_Active                     515      // 1 Bit, Bit 7
+#define LMG_CHP2_SP4_AnchorType                 541      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_Hour                       542      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_Minute                     543      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_OffsetMinutes              544      // int16_t
+#define LMG_CHP2_SP4_ClampMode                  546      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_ClampHour                  547      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_ClampMinute                548      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_Kelvin                     549      // uint16_t
+#define LMG_CHP2_SP4_Brightness                 551      // float (4 Byte)
+#define LMG_CHP2_SP4_ExtColorTempMode           555      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP4_ExtMixPercent              556      // uint8_t
+#define LMG_CHP2_SP5_Active                     557      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP5_ActiveMask 0x80
 #define     LMG_CHP2_SP5_ActiveShift 7
-#define LMG_CHP2_SP5_AnchorType                 516      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_Hour                       517      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_Minute                     518      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_OffsetMinutes              519      // int16_t
-#define LMG_CHP2_SP5_ClampMode                  521      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_ClampHour                  522      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_ClampMinute                523      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_Kelvin                     524      // uint16_t
-#define LMG_CHP2_SP5_Brightness                 526      // uint8_t
-#define LMG_CHP2_SP5_ExtColorTempMode           527      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP5_ExtMixPercent              528      // uint8_t
-#define LMG_CHP2_SP6_Active                     529      // 1 Bit, Bit 7
+#define LMG_CHP2_SP5_AnchorType                 558      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_Hour                       559      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_Minute                     560      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_OffsetMinutes              561      // int16_t
+#define LMG_CHP2_SP5_ClampMode                  563      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_ClampHour                  564      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_ClampMinute                565      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_Kelvin                     566      // uint16_t
+#define LMG_CHP2_SP5_Brightness                 568      // float (4 Byte)
+#define LMG_CHP2_SP5_ExtColorTempMode           572      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP5_ExtMixPercent              573      // uint8_t
+#define LMG_CHP2_SP6_Active                     574      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP6_ActiveMask 0x80
 #define     LMG_CHP2_SP6_ActiveShift 7
-#define LMG_CHP2_SP6_AnchorType                 530      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_Hour                       531      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_Minute                     532      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_OffsetMinutes              533      // int16_t
-#define LMG_CHP2_SP6_ClampMode                  535      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_ClampHour                  536      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_ClampMinute                537      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_Kelvin                     538      // uint16_t
-#define LMG_CHP2_SP6_Brightness                 540      // uint8_t
-#define LMG_CHP2_SP6_ExtColorTempMode           541      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP6_ExtMixPercent              542      // uint8_t
-#define LMG_CHP2_SP7_Active                     543      // 1 Bit, Bit 7
+#define LMG_CHP2_SP6_AnchorType                 575      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_Hour                       576      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_Minute                     577      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_OffsetMinutes              578      // int16_t
+#define LMG_CHP2_SP6_ClampMode                  580      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_ClampHour                  581      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_ClampMinute                582      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_Kelvin                     583      // uint16_t
+#define LMG_CHP2_SP6_Brightness                 585      // float (4 Byte)
+#define LMG_CHP2_SP6_ExtColorTempMode           589      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP6_ExtMixPercent              590      // uint8_t
+#define LMG_CHP2_SP7_Active                     591      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP7_ActiveMask 0x80
 #define     LMG_CHP2_SP7_ActiveShift 7
-#define LMG_CHP2_SP7_AnchorType                 544      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_Hour                       545      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_Minute                     546      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_OffsetMinutes              547      // int16_t
-#define LMG_CHP2_SP7_ClampMode                  549      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_ClampHour                  550      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_ClampMinute                551      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_Kelvin                     552      // uint16_t
-#define LMG_CHP2_SP7_Brightness                 554      // uint8_t
-#define LMG_CHP2_SP7_ExtColorTempMode           555      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP7_ExtMixPercent              556      // uint8_t
-#define LMG_CHP2_SP8_Active                     557      // 1 Bit, Bit 7
+#define LMG_CHP2_SP7_AnchorType                 592      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_Hour                       593      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_Minute                     594      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_OffsetMinutes              595      // int16_t
+#define LMG_CHP2_SP7_ClampMode                  597      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_ClampHour                  598      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_ClampMinute                599      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_Kelvin                     600      // uint16_t
+#define LMG_CHP2_SP7_Brightness                 602      // float (4 Byte)
+#define LMG_CHP2_SP7_ExtColorTempMode           606      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP7_ExtMixPercent              607      // uint8_t
+#define LMG_CHP2_SP8_Active                     608      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP8_ActiveMask 0x80
 #define     LMG_CHP2_SP8_ActiveShift 7
-#define LMG_CHP2_SP8_AnchorType                 558      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_Hour                       559      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_Minute                     560      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_OffsetMinutes              561      // int16_t
-#define LMG_CHP2_SP8_ClampMode                  563      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_ClampHour                  564      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_ClampMinute                565      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_Kelvin                     566      // uint16_t
-#define LMG_CHP2_SP8_Brightness                 568      // uint8_t
-#define LMG_CHP2_SP8_ExtColorTempMode           569      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP8_ExtMixPercent              570      // uint8_t
-#define LMG_CHP2_SP9_Active                     571      // 1 Bit, Bit 7
+#define LMG_CHP2_SP8_AnchorType                 609      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_Hour                       610      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_Minute                     611      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_OffsetMinutes              612      // int16_t
+#define LMG_CHP2_SP8_ClampMode                  614      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_ClampHour                  615      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_ClampMinute                616      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_Kelvin                     617      // uint16_t
+#define LMG_CHP2_SP8_Brightness                 619      // float (4 Byte)
+#define LMG_CHP2_SP8_ExtColorTempMode           623      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP8_ExtMixPercent              624      // uint8_t
+#define LMG_CHP2_SP9_Active                     625      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP9_ActiveMask 0x80
 #define     LMG_CHP2_SP9_ActiveShift 7
-#define LMG_CHP2_SP9_AnchorType                 572      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_Hour                       573      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_Minute                     574      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_OffsetMinutes              575      // int16_t
-#define LMG_CHP2_SP9_ClampMode                  577      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_ClampHour                  578      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_ClampMinute                579      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_Kelvin                     580      // uint16_t
-#define LMG_CHP2_SP9_Brightness                 582      // uint8_t
-#define LMG_CHP2_SP9_ExtColorTempMode           583      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP9_ExtMixPercent              584      // uint8_t
-#define LMG_CHP2_SP10_Active                    585      // 1 Bit, Bit 7
+#define LMG_CHP2_SP9_AnchorType                 626      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_Hour                       627      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_Minute                     628      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_OffsetMinutes              629      // int16_t
+#define LMG_CHP2_SP9_ClampMode                  631      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_ClampHour                  632      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_ClampMinute                633      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_Kelvin                     634      // uint16_t
+#define LMG_CHP2_SP9_Brightness                 636      // float (4 Byte)
+#define LMG_CHP2_SP9_ExtColorTempMode           640      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP9_ExtMixPercent              641      // uint8_t
+#define LMG_CHP2_SP10_Active                    642      // 1 Bit, Bit 7
 #define     LMG_CHP2_SP10_ActiveMask 0x80
 #define     LMG_CHP2_SP10_ActiveShift 7
-#define LMG_CHP2_SP10_AnchorType                586      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_Hour                      587      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_Minute                    588      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_OffsetMinutes             589      // int16_t
-#define LMG_CHP2_SP10_ClampMode                 591      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_ClampHour                 592      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_ClampMinute               593      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_Kelvin                    594      // uint16_t
-#define LMG_CHP2_SP10_Brightness                596      // uint8_t
-#define LMG_CHP2_SP10_ExtColorTempMode          597      // 8 Bits, Bit 7-0
-#define LMG_CHP2_SP10_ExtMixPercent             598      // uint8_t
-#define LMG_CHP3_SP1_Active                     599      // 1 Bit, Bit 7
+#define LMG_CHP2_SP10_AnchorType                643      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_Hour                      644      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_Minute                    645      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_OffsetMinutes             646      // int16_t
+#define LMG_CHP2_SP10_ClampMode                 648      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_ClampHour                 649      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_ClampMinute               650      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_Kelvin                    651      // uint16_t
+#define LMG_CHP2_SP10_Brightness                653      // float (4 Byte)
+#define LMG_CHP2_SP10_ExtColorTempMode          657      // 8 Bits, Bit 7-0
+#define LMG_CHP2_SP10_ExtMixPercent             658      // uint8_t
+#define LMG_CHP3_SP1_Active                     659      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP1_ActiveMask 0x80
 #define     LMG_CHP3_SP1_ActiveShift 7
-#define LMG_CHP3_SP1_AnchorType                 600      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_Hour                       601      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_Minute                     602      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_OffsetMinutes              603      // int16_t
-#define LMG_CHP3_SP1_ClampMode                  605      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_ClampHour                  606      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_ClampMinute                607      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_Kelvin                     608      // uint16_t
-#define LMG_CHP3_SP1_Brightness                 610      // uint8_t
-#define LMG_CHP3_SP1_ExtColorTempMode           611      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP1_ExtMixPercent              612      // uint8_t
-#define LMG_CHP3_SP2_Active                     613      // 1 Bit, Bit 7
+#define LMG_CHP3_SP1_AnchorType                 660      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_Hour                       661      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_Minute                     662      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_OffsetMinutes              663      // int16_t
+#define LMG_CHP3_SP1_ClampMode                  665      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_ClampHour                  666      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_ClampMinute                667      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_Kelvin                     668      // uint16_t
+#define LMG_CHP3_SP1_Brightness                 670      // float (4 Byte)
+#define LMG_CHP3_SP1_ExtColorTempMode           674      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP1_ExtMixPercent              675      // uint8_t
+#define LMG_CHP3_SP2_Active                     676      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP2_ActiveMask 0x80
 #define     LMG_CHP3_SP2_ActiveShift 7
-#define LMG_CHP3_SP2_AnchorType                 614      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_Hour                       615      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_Minute                     616      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_OffsetMinutes              617      // int16_t
-#define LMG_CHP3_SP2_ClampMode                  619      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_ClampHour                  620      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_ClampMinute                621      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_Kelvin                     622      // uint16_t
-#define LMG_CHP3_SP2_Brightness                 624      // uint8_t
-#define LMG_CHP3_SP2_ExtColorTempMode           625      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP2_ExtMixPercent              626      // uint8_t
-#define LMG_CHP3_SP3_Active                     627      // 1 Bit, Bit 7
+#define LMG_CHP3_SP2_AnchorType                 677      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_Hour                       678      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_Minute                     679      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_OffsetMinutes              680      // int16_t
+#define LMG_CHP3_SP2_ClampMode                  682      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_ClampHour                  683      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_ClampMinute                684      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_Kelvin                     685      // uint16_t
+#define LMG_CHP3_SP2_Brightness                 687      // float (4 Byte)
+#define LMG_CHP3_SP2_ExtColorTempMode           691      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP2_ExtMixPercent              692      // uint8_t
+#define LMG_CHP3_SP3_Active                     693      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP3_ActiveMask 0x80
 #define     LMG_CHP3_SP3_ActiveShift 7
-#define LMG_CHP3_SP3_AnchorType                 628      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_Hour                       629      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_Minute                     630      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_OffsetMinutes              631      // int16_t
-#define LMG_CHP3_SP3_ClampMode                  633      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_ClampHour                  634      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_ClampMinute                635      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_Kelvin                     636      // uint16_t
-#define LMG_CHP3_SP3_Brightness                 638      // uint8_t
-#define LMG_CHP3_SP3_ExtColorTempMode           639      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP3_ExtMixPercent              640      // uint8_t
-#define LMG_CHP3_SP4_Active                     641      // 1 Bit, Bit 7
+#define LMG_CHP3_SP3_AnchorType                 694      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_Hour                       695      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_Minute                     696      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_OffsetMinutes              697      // int16_t
+#define LMG_CHP3_SP3_ClampMode                  699      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_ClampHour                  700      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_ClampMinute                701      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_Kelvin                     702      // uint16_t
+#define LMG_CHP3_SP3_Brightness                 704      // float (4 Byte)
+#define LMG_CHP3_SP3_ExtColorTempMode           708      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP3_ExtMixPercent              709      // uint8_t
+#define LMG_CHP3_SP4_Active                     710      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP4_ActiveMask 0x80
 #define     LMG_CHP3_SP4_ActiveShift 7
-#define LMG_CHP3_SP4_AnchorType                 642      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_Hour                       643      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_Minute                     644      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_OffsetMinutes              645      // int16_t
-#define LMG_CHP3_SP4_ClampMode                  647      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_ClampHour                  648      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_ClampMinute                649      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_Kelvin                     650      // uint16_t
-#define LMG_CHP3_SP4_Brightness                 652      // uint8_t
-#define LMG_CHP3_SP4_ExtColorTempMode           653      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP4_ExtMixPercent              654      // uint8_t
-#define LMG_CHP3_SP5_Active                     655      // 1 Bit, Bit 7
+#define LMG_CHP3_SP4_AnchorType                 711      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_Hour                       712      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_Minute                     713      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_OffsetMinutes              714      // int16_t
+#define LMG_CHP3_SP4_ClampMode                  716      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_ClampHour                  717      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_ClampMinute                718      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_Kelvin                     719      // uint16_t
+#define LMG_CHP3_SP4_Brightness                 721      // float (4 Byte)
+#define LMG_CHP3_SP4_ExtColorTempMode           725      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP4_ExtMixPercent              726      // uint8_t
+#define LMG_CHP3_SP5_Active                     727      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP5_ActiveMask 0x80
 #define     LMG_CHP3_SP5_ActiveShift 7
-#define LMG_CHP3_SP5_AnchorType                 656      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_Hour                       657      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_Minute                     658      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_OffsetMinutes              659      // int16_t
-#define LMG_CHP3_SP5_ClampMode                  661      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_ClampHour                  662      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_ClampMinute                663      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_Kelvin                     664      // uint16_t
-#define LMG_CHP3_SP5_Brightness                 666      // uint8_t
-#define LMG_CHP3_SP5_ExtColorTempMode           667      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP5_ExtMixPercent              668      // uint8_t
-#define LMG_CHP3_SP6_Active                     669      // 1 Bit, Bit 7
+#define LMG_CHP3_SP5_AnchorType                 728      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_Hour                       729      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_Minute                     730      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_OffsetMinutes              731      // int16_t
+#define LMG_CHP3_SP5_ClampMode                  733      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_ClampHour                  734      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_ClampMinute                735      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_Kelvin                     736      // uint16_t
+#define LMG_CHP3_SP5_Brightness                 738      // float (4 Byte)
+#define LMG_CHP3_SP5_ExtColorTempMode           742      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP5_ExtMixPercent              743      // uint8_t
+#define LMG_CHP3_SP6_Active                     744      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP6_ActiveMask 0x80
 #define     LMG_CHP3_SP6_ActiveShift 7
-#define LMG_CHP3_SP6_AnchorType                 670      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_Hour                       671      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_Minute                     672      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_OffsetMinutes              673      // int16_t
-#define LMG_CHP3_SP6_ClampMode                  675      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_ClampHour                  676      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_ClampMinute                677      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_Kelvin                     678      // uint16_t
-#define LMG_CHP3_SP6_Brightness                 680      // uint8_t
-#define LMG_CHP3_SP6_ExtColorTempMode           681      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP6_ExtMixPercent              682      // uint8_t
-#define LMG_CHP3_SP7_Active                     683      // 1 Bit, Bit 7
+#define LMG_CHP3_SP6_AnchorType                 745      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_Hour                       746      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_Minute                     747      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_OffsetMinutes              748      // int16_t
+#define LMG_CHP3_SP6_ClampMode                  750      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_ClampHour                  751      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_ClampMinute                752      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_Kelvin                     753      // uint16_t
+#define LMG_CHP3_SP6_Brightness                 755      // float (4 Byte)
+#define LMG_CHP3_SP6_ExtColorTempMode           759      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP6_ExtMixPercent              760      // uint8_t
+#define LMG_CHP3_SP7_Active                     761      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP7_ActiveMask 0x80
 #define     LMG_CHP3_SP7_ActiveShift 7
-#define LMG_CHP3_SP7_AnchorType                 684      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_Hour                       685      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_Minute                     686      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_OffsetMinutes              687      // int16_t
-#define LMG_CHP3_SP7_ClampMode                  689      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_ClampHour                  690      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_ClampMinute                691      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_Kelvin                     692      // uint16_t
-#define LMG_CHP3_SP7_Brightness                 694      // uint8_t
-#define LMG_CHP3_SP7_ExtColorTempMode           695      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP7_ExtMixPercent              696      // uint8_t
-#define LMG_CHP3_SP8_Active                     697      // 1 Bit, Bit 7
+#define LMG_CHP3_SP7_AnchorType                 762      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_Hour                       763      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_Minute                     764      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_OffsetMinutes              765      // int16_t
+#define LMG_CHP3_SP7_ClampMode                  767      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_ClampHour                  768      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_ClampMinute                769      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_Kelvin                     770      // uint16_t
+#define LMG_CHP3_SP7_Brightness                 772      // float (4 Byte)
+#define LMG_CHP3_SP7_ExtColorTempMode           776      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP7_ExtMixPercent              777      // uint8_t
+#define LMG_CHP3_SP8_Active                     778      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP8_ActiveMask 0x80
 #define     LMG_CHP3_SP8_ActiveShift 7
-#define LMG_CHP3_SP8_AnchorType                 698      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_Hour                       699      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_Minute                     700      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_OffsetMinutes              701      // int16_t
-#define LMG_CHP3_SP8_ClampMode                  703      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_ClampHour                  704      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_ClampMinute                705      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_Kelvin                     706      // uint16_t
-#define LMG_CHP3_SP8_Brightness                 708      // uint8_t
-#define LMG_CHP3_SP8_ExtColorTempMode           709      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP8_ExtMixPercent              710      // uint8_t
-#define LMG_CHP3_SP9_Active                     711      // 1 Bit, Bit 7
+#define LMG_CHP3_SP8_AnchorType                 779      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_Hour                       780      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_Minute                     781      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_OffsetMinutes              782      // int16_t
+#define LMG_CHP3_SP8_ClampMode                  784      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_ClampHour                  785      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_ClampMinute                786      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_Kelvin                     787      // uint16_t
+#define LMG_CHP3_SP8_Brightness                 789      // float (4 Byte)
+#define LMG_CHP3_SP8_ExtColorTempMode           793      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP8_ExtMixPercent              794      // uint8_t
+#define LMG_CHP3_SP9_Active                     795      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP9_ActiveMask 0x80
 #define     LMG_CHP3_SP9_ActiveShift 7
-#define LMG_CHP3_SP9_AnchorType                 712      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_Hour                       713      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_Minute                     714      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_OffsetMinutes              715      // int16_t
-#define LMG_CHP3_SP9_ClampMode                  717      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_ClampHour                  718      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_ClampMinute                719      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_Kelvin                     720      // uint16_t
-#define LMG_CHP3_SP9_Brightness                 722      // uint8_t
-#define LMG_CHP3_SP9_ExtColorTempMode           723      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP9_ExtMixPercent              724      // uint8_t
-#define LMG_CHP3_SP10_Active                    725      // 1 Bit, Bit 7
+#define LMG_CHP3_SP9_AnchorType                 796      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_Hour                       797      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_Minute                     798      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_OffsetMinutes              799      // int16_t
+#define LMG_CHP3_SP9_ClampMode                  801      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_ClampHour                  802      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_ClampMinute                803      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_Kelvin                     804      // uint16_t
+#define LMG_CHP3_SP9_Brightness                 806      // float (4 Byte)
+#define LMG_CHP3_SP9_ExtColorTempMode           810      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP9_ExtMixPercent              811      // uint8_t
+#define LMG_CHP3_SP10_Active                    812      // 1 Bit, Bit 7
 #define     LMG_CHP3_SP10_ActiveMask 0x80
 #define     LMG_CHP3_SP10_ActiveShift 7
-#define LMG_CHP3_SP10_AnchorType                726      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_Hour                      727      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_Minute                    728      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_OffsetMinutes             729      // int16_t
-#define LMG_CHP3_SP10_ClampMode                 731      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_ClampHour                 732      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_ClampMinute               733      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_Kelvin                    734      // uint16_t
-#define LMG_CHP3_SP10_Brightness                736      // uint8_t
-#define LMG_CHP3_SP10_ExtColorTempMode          737      // 8 Bits, Bit 7-0
-#define LMG_CHP3_SP10_ExtMixPercent             738      // uint8_t
-#define LMG_CHP4_SP1_Active                     739      // 1 Bit, Bit 7
+#define LMG_CHP3_SP10_AnchorType                813      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_Hour                      814      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_Minute                    815      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_OffsetMinutes             816      // int16_t
+#define LMG_CHP3_SP10_ClampMode                 818      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_ClampHour                 819      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_ClampMinute               820      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_Kelvin                    821      // uint16_t
+#define LMG_CHP3_SP10_Brightness                823      // float (4 Byte)
+#define LMG_CHP3_SP10_ExtColorTempMode          827      // 8 Bits, Bit 7-0
+#define LMG_CHP3_SP10_ExtMixPercent             828      // uint8_t
+#define LMG_CHP4_SP1_Active                     829      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP1_ActiveMask 0x80
 #define     LMG_CHP4_SP1_ActiveShift 7
-#define LMG_CHP4_SP1_AnchorType                 740      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_Hour                       741      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_Minute                     742      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_OffsetMinutes              743      // int16_t
-#define LMG_CHP4_SP1_ClampMode                  745      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_ClampHour                  746      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_ClampMinute                747      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_Kelvin                     748      // uint16_t
-#define LMG_CHP4_SP1_Brightness                 750      // uint8_t
-#define LMG_CHP4_SP1_ExtColorTempMode           751      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP1_ExtMixPercent              752      // uint8_t
-#define LMG_CHP4_SP2_Active                     753      // 1 Bit, Bit 7
+#define LMG_CHP4_SP1_AnchorType                 830      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_Hour                       831      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_Minute                     832      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_OffsetMinutes              833      // int16_t
+#define LMG_CHP4_SP1_ClampMode                  835      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_ClampHour                  836      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_ClampMinute                837      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_Kelvin                     838      // uint16_t
+#define LMG_CHP4_SP1_Brightness                 840      // float (4 Byte)
+#define LMG_CHP4_SP1_ExtColorTempMode           844      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP1_ExtMixPercent              845      // uint8_t
+#define LMG_CHP4_SP2_Active                     846      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP2_ActiveMask 0x80
 #define     LMG_CHP4_SP2_ActiveShift 7
-#define LMG_CHP4_SP2_AnchorType                 754      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_Hour                       755      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_Minute                     756      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_OffsetMinutes              757      // int16_t
-#define LMG_CHP4_SP2_ClampMode                  759      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_ClampHour                  760      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_ClampMinute                761      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_Kelvin                     762      // uint16_t
-#define LMG_CHP4_SP2_Brightness                 764      // uint8_t
-#define LMG_CHP4_SP2_ExtColorTempMode           765      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP2_ExtMixPercent              766      // uint8_t
-#define LMG_CHP4_SP3_Active                     767      // 1 Bit, Bit 7
+#define LMG_CHP4_SP2_AnchorType                 847      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_Hour                       848      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_Minute                     849      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_OffsetMinutes              850      // int16_t
+#define LMG_CHP4_SP2_ClampMode                  852      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_ClampHour                  853      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_ClampMinute                854      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_Kelvin                     855      // uint16_t
+#define LMG_CHP4_SP2_Brightness                 857      // float (4 Byte)
+#define LMG_CHP4_SP2_ExtColorTempMode           861      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP2_ExtMixPercent              862      // uint8_t
+#define LMG_CHP4_SP3_Active                     863      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP3_ActiveMask 0x80
 #define     LMG_CHP4_SP3_ActiveShift 7
-#define LMG_CHP4_SP3_AnchorType                 768      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_Hour                       769      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_Minute                     770      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_OffsetMinutes              771      // int16_t
-#define LMG_CHP4_SP3_ClampMode                  773      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_ClampHour                  774      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_ClampMinute                775      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_Kelvin                     776      // uint16_t
-#define LMG_CHP4_SP3_Brightness                 778      // uint8_t
-#define LMG_CHP4_SP3_ExtColorTempMode           779      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP3_ExtMixPercent              780      // uint8_t
-#define LMG_CHP4_SP4_Active                     781      // 1 Bit, Bit 7
+#define LMG_CHP4_SP3_AnchorType                 864      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_Hour                       865      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_Minute                     866      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_OffsetMinutes              867      // int16_t
+#define LMG_CHP4_SP3_ClampMode                  869      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_ClampHour                  870      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_ClampMinute                871      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_Kelvin                     872      // uint16_t
+#define LMG_CHP4_SP3_Brightness                 874      // float (4 Byte)
+#define LMG_CHP4_SP3_ExtColorTempMode           878      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP3_ExtMixPercent              879      // uint8_t
+#define LMG_CHP4_SP4_Active                     880      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP4_ActiveMask 0x80
 #define     LMG_CHP4_SP4_ActiveShift 7
-#define LMG_CHP4_SP4_AnchorType                 782      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_Hour                       783      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_Minute                     784      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_OffsetMinutes              785      // int16_t
-#define LMG_CHP4_SP4_ClampMode                  787      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_ClampHour                  788      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_ClampMinute                789      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_Kelvin                     790      // uint16_t
-#define LMG_CHP4_SP4_Brightness                 792      // uint8_t
-#define LMG_CHP4_SP4_ExtColorTempMode           793      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP4_ExtMixPercent              794      // uint8_t
-#define LMG_CHP4_SP5_Active                     795      // 1 Bit, Bit 7
+#define LMG_CHP4_SP4_AnchorType                 881      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_Hour                       882      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_Minute                     883      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_OffsetMinutes              884      // int16_t
+#define LMG_CHP4_SP4_ClampMode                  886      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_ClampHour                  887      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_ClampMinute                888      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_Kelvin                     889      // uint16_t
+#define LMG_CHP4_SP4_Brightness                 891      // float (4 Byte)
+#define LMG_CHP4_SP4_ExtColorTempMode           895      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP4_ExtMixPercent              896      // uint8_t
+#define LMG_CHP4_SP5_Active                     897      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP5_ActiveMask 0x80
 #define     LMG_CHP4_SP5_ActiveShift 7
-#define LMG_CHP4_SP5_AnchorType                 796      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_Hour                       797      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_Minute                     798      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_OffsetMinutes              799      // int16_t
-#define LMG_CHP4_SP5_ClampMode                  801      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_ClampHour                  802      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_ClampMinute                803      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_Kelvin                     804      // uint16_t
-#define LMG_CHP4_SP5_Brightness                 806      // uint8_t
-#define LMG_CHP4_SP5_ExtColorTempMode           807      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP5_ExtMixPercent              808      // uint8_t
-#define LMG_CHP4_SP6_Active                     809      // 1 Bit, Bit 7
+#define LMG_CHP4_SP5_AnchorType                 898      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_Hour                       899      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_Minute                     900      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_OffsetMinutes              901      // int16_t
+#define LMG_CHP4_SP5_ClampMode                  903      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_ClampHour                  904      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_ClampMinute                905      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_Kelvin                     906      // uint16_t
+#define LMG_CHP4_SP5_Brightness                 908      // float (4 Byte)
+#define LMG_CHP4_SP5_ExtColorTempMode           912      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP5_ExtMixPercent              913      // uint8_t
+#define LMG_CHP4_SP6_Active                     914      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP6_ActiveMask 0x80
 #define     LMG_CHP4_SP6_ActiveShift 7
-#define LMG_CHP4_SP6_AnchorType                 810      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_Hour                       811      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_Minute                     812      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_OffsetMinutes              813      // int16_t
-#define LMG_CHP4_SP6_ClampMode                  815      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_ClampHour                  816      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_ClampMinute                817      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_Kelvin                     818      // uint16_t
-#define LMG_CHP4_SP6_Brightness                 820      // uint8_t
-#define LMG_CHP4_SP6_ExtColorTempMode           821      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP6_ExtMixPercent              822      // uint8_t
-#define LMG_CHP4_SP7_Active                     823      // 1 Bit, Bit 7
+#define LMG_CHP4_SP6_AnchorType                 915      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_Hour                       916      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_Minute                     917      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_OffsetMinutes              918      // int16_t
+#define LMG_CHP4_SP6_ClampMode                  920      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_ClampHour                  921      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_ClampMinute                922      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_Kelvin                     923      // uint16_t
+#define LMG_CHP4_SP6_Brightness                 925      // float (4 Byte)
+#define LMG_CHP4_SP6_ExtColorTempMode           929      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP6_ExtMixPercent              930      // uint8_t
+#define LMG_CHP4_SP7_Active                     931      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP7_ActiveMask 0x80
 #define     LMG_CHP4_SP7_ActiveShift 7
-#define LMG_CHP4_SP7_AnchorType                 824      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_Hour                       825      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_Minute                     826      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_OffsetMinutes              827      // int16_t
-#define LMG_CHP4_SP7_ClampMode                  829      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_ClampHour                  830      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_ClampMinute                831      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_Kelvin                     832      // uint16_t
-#define LMG_CHP4_SP7_Brightness                 834      // uint8_t
-#define LMG_CHP4_SP7_ExtColorTempMode           835      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP7_ExtMixPercent              836      // uint8_t
-#define LMG_CHP4_SP8_Active                     837      // 1 Bit, Bit 7
+#define LMG_CHP4_SP7_AnchorType                 932      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_Hour                       933      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_Minute                     934      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_OffsetMinutes              935      // int16_t
+#define LMG_CHP4_SP7_ClampMode                  937      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_ClampHour                  938      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_ClampMinute                939      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_Kelvin                     940      // uint16_t
+#define LMG_CHP4_SP7_Brightness                 942      // float (4 Byte)
+#define LMG_CHP4_SP7_ExtColorTempMode           946      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP7_ExtMixPercent              947      // uint8_t
+#define LMG_CHP4_SP8_Active                     948      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP8_ActiveMask 0x80
 #define     LMG_CHP4_SP8_ActiveShift 7
-#define LMG_CHP4_SP8_AnchorType                 838      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_Hour                       839      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_Minute                     840      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_OffsetMinutes              841      // int16_t
-#define LMG_CHP4_SP8_ClampMode                  843      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_ClampHour                  844      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_ClampMinute                845      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_Kelvin                     846      // uint16_t
-#define LMG_CHP4_SP8_Brightness                 848      // uint8_t
-#define LMG_CHP4_SP8_ExtColorTempMode           849      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP8_ExtMixPercent              850      // uint8_t
-#define LMG_CHP4_SP9_Active                     851      // 1 Bit, Bit 7
+#define LMG_CHP4_SP8_AnchorType                 949      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_Hour                       950      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_Minute                     951      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_OffsetMinutes              952      // int16_t
+#define LMG_CHP4_SP8_ClampMode                  954      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_ClampHour                  955      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_ClampMinute                956      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_Kelvin                     957      // uint16_t
+#define LMG_CHP4_SP8_Brightness                 959      // float (4 Byte)
+#define LMG_CHP4_SP8_ExtColorTempMode           963      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP8_ExtMixPercent              964      // uint8_t
+#define LMG_CHP4_SP9_Active                     965      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP9_ActiveMask 0x80
 #define     LMG_CHP4_SP9_ActiveShift 7
-#define LMG_CHP4_SP9_AnchorType                 852      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_Hour                       853      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_Minute                     854      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_OffsetMinutes              855      // int16_t
-#define LMG_CHP4_SP9_ClampMode                  857      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_ClampHour                  858      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_ClampMinute                859      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_Kelvin                     860      // uint16_t
-#define LMG_CHP4_SP9_Brightness                 862      // uint8_t
-#define LMG_CHP4_SP9_ExtColorTempMode           863      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP9_ExtMixPercent              864      // uint8_t
-#define LMG_CHP4_SP10_Active                    865      // 1 Bit, Bit 7
+#define LMG_CHP4_SP9_AnchorType                 966      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_Hour                       967      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_Minute                     968      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_OffsetMinutes              969      // int16_t
+#define LMG_CHP4_SP9_ClampMode                  971      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_ClampHour                  972      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_ClampMinute                973      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_Kelvin                     974      // uint16_t
+#define LMG_CHP4_SP9_Brightness                 976      // float (4 Byte)
+#define LMG_CHP4_SP9_ExtColorTempMode           980      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP9_ExtMixPercent              981      // uint8_t
+#define LMG_CHP4_SP10_Active                    982      // 1 Bit, Bit 7
 #define     LMG_CHP4_SP10_ActiveMask 0x80
 #define     LMG_CHP4_SP10_ActiveShift 7
-#define LMG_CHP4_SP10_AnchorType                866      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_Hour                      867      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_Minute                    868      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_OffsetMinutes             869      // int16_t
-#define LMG_CHP4_SP10_ClampMode                 871      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_ClampHour                 872      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_ClampMinute               873      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_Kelvin                    874      // uint16_t
-#define LMG_CHP4_SP10_Brightness                876      // uint8_t
-#define LMG_CHP4_SP10_ExtColorTempMode          877      // 8 Bits, Bit 7-0
-#define LMG_CHP4_SP10_ExtMixPercent             878      // uint8_t
+#define LMG_CHP4_SP10_AnchorType                983      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_Hour                      984      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_Minute                    985      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_OffsetMinutes             986      // int16_t
+#define LMG_CHP4_SP10_ClampMode                 988      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_ClampHour                 989      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_ClampMinute               990      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_Kelvin                    991      // uint16_t
+#define LMG_CHP4_SP10_Brightness                993      // float (4 Byte)
+#define LMG_CHP4_SP10_ExtColorTempMode          997      // 8 Bits, Bit 7-0
+#define LMG_CHP4_SP10_ExtMixPercent             998      // uint8_t
+#define LMG_CHStatusBrightnessFineEnable        999      // 1 Bit, Bit 7
+#define     LMG_CHStatusBrightnessFineEnableMask 0x80
+#define     LMG_CHStatusBrightnessFineEnableShift 7
+#define LMG_CHTransitionCurve                   999      // 1 Bit, Bit 6
+#define     LMG_CHTransitionCurveMask 0x40
+#define     LMG_CHTransitionCurveShift 6
 
 // Aktivierung
 #define ParamLMG_CHAdaptiveActiveMode                (knx.paramByte(LMG_ParamCalcIndex(LMG_CHAdaptiveActiveMode)))
@@ -1375,7 +1381,7 @@
 // Profil 1 SP1 Kelvin
 #define ParamLMG_CHP1_SP1_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP1_Kelvin)))
 // Profil 1 SP1 Brightness
-#define ParamLMG_CHP1_SP1_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP1_Brightness)))
+#define ParamLMG_CHP1_SP1_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP1_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP1 ExtColorTempMode
 #define ParamLMG_CHP1_SP1_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP1_ExtColorTempMode)))
 // Profil 1 SP1 ExtMixPercent
@@ -1399,7 +1405,7 @@
 // Profil 1 SP2 Kelvin
 #define ParamLMG_CHP1_SP2_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP2_Kelvin)))
 // Profil 1 SP2 Brightness
-#define ParamLMG_CHP1_SP2_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP2_Brightness)))
+#define ParamLMG_CHP1_SP2_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP2_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP2 ExtColorTempMode
 #define ParamLMG_CHP1_SP2_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP2_ExtColorTempMode)))
 // Profil 1 SP2 ExtMixPercent
@@ -1423,7 +1429,7 @@
 // Profil 1 SP3 Kelvin
 #define ParamLMG_CHP1_SP3_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP3_Kelvin)))
 // Profil 1 SP3 Brightness
-#define ParamLMG_CHP1_SP3_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP3_Brightness)))
+#define ParamLMG_CHP1_SP3_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP3_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP3 ExtColorTempMode
 #define ParamLMG_CHP1_SP3_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP3_ExtColorTempMode)))
 // Profil 1 SP3 ExtMixPercent
@@ -1447,7 +1453,7 @@
 // Profil 1 SP4 Kelvin
 #define ParamLMG_CHP1_SP4_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP4_Kelvin)))
 // Profil 1 SP4 Brightness
-#define ParamLMG_CHP1_SP4_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP4_Brightness)))
+#define ParamLMG_CHP1_SP4_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP4_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP4 ExtColorTempMode
 #define ParamLMG_CHP1_SP4_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP4_ExtColorTempMode)))
 // Profil 1 SP4 ExtMixPercent
@@ -1471,7 +1477,7 @@
 // Profil 1 SP5 Kelvin
 #define ParamLMG_CHP1_SP5_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP5_Kelvin)))
 // Profil 1 SP5 Brightness
-#define ParamLMG_CHP1_SP5_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP5_Brightness)))
+#define ParamLMG_CHP1_SP5_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP5_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP5 ExtColorTempMode
 #define ParamLMG_CHP1_SP5_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP5_ExtColorTempMode)))
 // Profil 1 SP5 ExtMixPercent
@@ -1495,7 +1501,7 @@
 // Profil 1 SP6 Kelvin
 #define ParamLMG_CHP1_SP6_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP6_Kelvin)))
 // Profil 1 SP6 Brightness
-#define ParamLMG_CHP1_SP6_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP6_Brightness)))
+#define ParamLMG_CHP1_SP6_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP6_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP6 ExtColorTempMode
 #define ParamLMG_CHP1_SP6_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP6_ExtColorTempMode)))
 // Profil 1 SP6 ExtMixPercent
@@ -1519,7 +1525,7 @@
 // Profil 1 SP7 Kelvin
 #define ParamLMG_CHP1_SP7_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP7_Kelvin)))
 // Profil 1 SP7 Brightness
-#define ParamLMG_CHP1_SP7_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP7_Brightness)))
+#define ParamLMG_CHP1_SP7_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP7_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP7 ExtColorTempMode
 #define ParamLMG_CHP1_SP7_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP7_ExtColorTempMode)))
 // Profil 1 SP7 ExtMixPercent
@@ -1543,7 +1549,7 @@
 // Profil 1 SP8 Kelvin
 #define ParamLMG_CHP1_SP8_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP8_Kelvin)))
 // Profil 1 SP8 Brightness
-#define ParamLMG_CHP1_SP8_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP8_Brightness)))
+#define ParamLMG_CHP1_SP8_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP8_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP8 ExtColorTempMode
 #define ParamLMG_CHP1_SP8_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP8_ExtColorTempMode)))
 // Profil 1 SP8 ExtMixPercent
@@ -1567,7 +1573,7 @@
 // Profil 1 SP9 Kelvin
 #define ParamLMG_CHP1_SP9_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP9_Kelvin)))
 // Profil 1 SP9 Brightness
-#define ParamLMG_CHP1_SP9_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP9_Brightness)))
+#define ParamLMG_CHP1_SP9_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP9_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP9 ExtColorTempMode
 #define ParamLMG_CHP1_SP9_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP9_ExtColorTempMode)))
 // Profil 1 SP9 ExtMixPercent
@@ -1591,7 +1597,7 @@
 // Profil 1 SP10 Kelvin
 #define ParamLMG_CHP1_SP10_Kelvin                    (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP1_SP10_Kelvin)))
 // Profil 1 SP10 Brightness
-#define ParamLMG_CHP1_SP10_Brightness                (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP10_Brightness)))
+#define ParamLMG_CHP1_SP10_Brightness                (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP1_SP10_Brightness), Float_Enc_IEEE754Single))
 // Profil 1 SP10 ExtColorTempMode
 #define ParamLMG_CHP1_SP10_ExtColorTempMode          (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP1_SP10_ExtColorTempMode)))
 // Profil 1 SP10 ExtMixPercent
@@ -1615,7 +1621,7 @@
 // Profil 2 SP1 Kelvin
 #define ParamLMG_CHP2_SP1_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP1_Kelvin)))
 // Profil 2 SP1 Brightness
-#define ParamLMG_CHP2_SP1_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP1_Brightness)))
+#define ParamLMG_CHP2_SP1_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP1_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP1 ExtColorTempMode
 #define ParamLMG_CHP2_SP1_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP1_ExtColorTempMode)))
 // Profil 2 SP1 ExtMixPercent
@@ -1639,7 +1645,7 @@
 // Profil 2 SP2 Kelvin
 #define ParamLMG_CHP2_SP2_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP2_Kelvin)))
 // Profil 2 SP2 Brightness
-#define ParamLMG_CHP2_SP2_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP2_Brightness)))
+#define ParamLMG_CHP2_SP2_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP2_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP2 ExtColorTempMode
 #define ParamLMG_CHP2_SP2_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP2_ExtColorTempMode)))
 // Profil 2 SP2 ExtMixPercent
@@ -1663,7 +1669,7 @@
 // Profil 2 SP3 Kelvin
 #define ParamLMG_CHP2_SP3_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP3_Kelvin)))
 // Profil 2 SP3 Brightness
-#define ParamLMG_CHP2_SP3_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP3_Brightness)))
+#define ParamLMG_CHP2_SP3_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP3_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP3 ExtColorTempMode
 #define ParamLMG_CHP2_SP3_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP3_ExtColorTempMode)))
 // Profil 2 SP3 ExtMixPercent
@@ -1687,7 +1693,7 @@
 // Profil 2 SP4 Kelvin
 #define ParamLMG_CHP2_SP4_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP4_Kelvin)))
 // Profil 2 SP4 Brightness
-#define ParamLMG_CHP2_SP4_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP4_Brightness)))
+#define ParamLMG_CHP2_SP4_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP4_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP4 ExtColorTempMode
 #define ParamLMG_CHP2_SP4_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP4_ExtColorTempMode)))
 // Profil 2 SP4 ExtMixPercent
@@ -1711,7 +1717,7 @@
 // Profil 2 SP5 Kelvin
 #define ParamLMG_CHP2_SP5_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP5_Kelvin)))
 // Profil 2 SP5 Brightness
-#define ParamLMG_CHP2_SP5_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP5_Brightness)))
+#define ParamLMG_CHP2_SP5_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP5_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP5 ExtColorTempMode
 #define ParamLMG_CHP2_SP5_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP5_ExtColorTempMode)))
 // Profil 2 SP5 ExtMixPercent
@@ -1735,7 +1741,7 @@
 // Profil 2 SP6 Kelvin
 #define ParamLMG_CHP2_SP6_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP6_Kelvin)))
 // Profil 2 SP6 Brightness
-#define ParamLMG_CHP2_SP6_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP6_Brightness)))
+#define ParamLMG_CHP2_SP6_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP6_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP6 ExtColorTempMode
 #define ParamLMG_CHP2_SP6_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP6_ExtColorTempMode)))
 // Profil 2 SP6 ExtMixPercent
@@ -1759,7 +1765,7 @@
 // Profil 2 SP7 Kelvin
 #define ParamLMG_CHP2_SP7_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP7_Kelvin)))
 // Profil 2 SP7 Brightness
-#define ParamLMG_CHP2_SP7_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP7_Brightness)))
+#define ParamLMG_CHP2_SP7_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP7_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP7 ExtColorTempMode
 #define ParamLMG_CHP2_SP7_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP7_ExtColorTempMode)))
 // Profil 2 SP7 ExtMixPercent
@@ -1783,7 +1789,7 @@
 // Profil 2 SP8 Kelvin
 #define ParamLMG_CHP2_SP8_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP8_Kelvin)))
 // Profil 2 SP8 Brightness
-#define ParamLMG_CHP2_SP8_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP8_Brightness)))
+#define ParamLMG_CHP2_SP8_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP8_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP8 ExtColorTempMode
 #define ParamLMG_CHP2_SP8_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP8_ExtColorTempMode)))
 // Profil 2 SP8 ExtMixPercent
@@ -1807,7 +1813,7 @@
 // Profil 2 SP9 Kelvin
 #define ParamLMG_CHP2_SP9_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP9_Kelvin)))
 // Profil 2 SP9 Brightness
-#define ParamLMG_CHP2_SP9_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP9_Brightness)))
+#define ParamLMG_CHP2_SP9_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP9_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP9 ExtColorTempMode
 #define ParamLMG_CHP2_SP9_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP9_ExtColorTempMode)))
 // Profil 2 SP9 ExtMixPercent
@@ -1831,7 +1837,7 @@
 // Profil 2 SP10 Kelvin
 #define ParamLMG_CHP2_SP10_Kelvin                    (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP2_SP10_Kelvin)))
 // Profil 2 SP10 Brightness
-#define ParamLMG_CHP2_SP10_Brightness                (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP10_Brightness)))
+#define ParamLMG_CHP2_SP10_Brightness                (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP2_SP10_Brightness), Float_Enc_IEEE754Single))
 // Profil 2 SP10 ExtColorTempMode
 #define ParamLMG_CHP2_SP10_ExtColorTempMode          (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP2_SP10_ExtColorTempMode)))
 // Profil 2 SP10 ExtMixPercent
@@ -1855,7 +1861,7 @@
 // Profil 3 SP1 Kelvin
 #define ParamLMG_CHP3_SP1_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP1_Kelvin)))
 // Profil 3 SP1 Brightness
-#define ParamLMG_CHP3_SP1_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP1_Brightness)))
+#define ParamLMG_CHP3_SP1_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP1_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP1 ExtColorTempMode
 #define ParamLMG_CHP3_SP1_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP1_ExtColorTempMode)))
 // Profil 3 SP1 ExtMixPercent
@@ -1879,7 +1885,7 @@
 // Profil 3 SP2 Kelvin
 #define ParamLMG_CHP3_SP2_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP2_Kelvin)))
 // Profil 3 SP2 Brightness
-#define ParamLMG_CHP3_SP2_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP2_Brightness)))
+#define ParamLMG_CHP3_SP2_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP2_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP2 ExtColorTempMode
 #define ParamLMG_CHP3_SP2_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP2_ExtColorTempMode)))
 // Profil 3 SP2 ExtMixPercent
@@ -1903,7 +1909,7 @@
 // Profil 3 SP3 Kelvin
 #define ParamLMG_CHP3_SP3_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP3_Kelvin)))
 // Profil 3 SP3 Brightness
-#define ParamLMG_CHP3_SP3_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP3_Brightness)))
+#define ParamLMG_CHP3_SP3_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP3_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP3 ExtColorTempMode
 #define ParamLMG_CHP3_SP3_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP3_ExtColorTempMode)))
 // Profil 3 SP3 ExtMixPercent
@@ -1927,7 +1933,7 @@
 // Profil 3 SP4 Kelvin
 #define ParamLMG_CHP3_SP4_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP4_Kelvin)))
 // Profil 3 SP4 Brightness
-#define ParamLMG_CHP3_SP4_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP4_Brightness)))
+#define ParamLMG_CHP3_SP4_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP4_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP4 ExtColorTempMode
 #define ParamLMG_CHP3_SP4_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP4_ExtColorTempMode)))
 // Profil 3 SP4 ExtMixPercent
@@ -1951,7 +1957,7 @@
 // Profil 3 SP5 Kelvin
 #define ParamLMG_CHP3_SP5_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP5_Kelvin)))
 // Profil 3 SP5 Brightness
-#define ParamLMG_CHP3_SP5_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP5_Brightness)))
+#define ParamLMG_CHP3_SP5_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP5_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP5 ExtColorTempMode
 #define ParamLMG_CHP3_SP5_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP5_ExtColorTempMode)))
 // Profil 3 SP5 ExtMixPercent
@@ -1975,7 +1981,7 @@
 // Profil 3 SP6 Kelvin
 #define ParamLMG_CHP3_SP6_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP6_Kelvin)))
 // Profil 3 SP6 Brightness
-#define ParamLMG_CHP3_SP6_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP6_Brightness)))
+#define ParamLMG_CHP3_SP6_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP6_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP6 ExtColorTempMode
 #define ParamLMG_CHP3_SP6_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP6_ExtColorTempMode)))
 // Profil 3 SP6 ExtMixPercent
@@ -1999,7 +2005,7 @@
 // Profil 3 SP7 Kelvin
 #define ParamLMG_CHP3_SP7_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP7_Kelvin)))
 // Profil 3 SP7 Brightness
-#define ParamLMG_CHP3_SP7_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP7_Brightness)))
+#define ParamLMG_CHP3_SP7_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP7_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP7 ExtColorTempMode
 #define ParamLMG_CHP3_SP7_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP7_ExtColorTempMode)))
 // Profil 3 SP7 ExtMixPercent
@@ -2023,7 +2029,7 @@
 // Profil 3 SP8 Kelvin
 #define ParamLMG_CHP3_SP8_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP8_Kelvin)))
 // Profil 3 SP8 Brightness
-#define ParamLMG_CHP3_SP8_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP8_Brightness)))
+#define ParamLMG_CHP3_SP8_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP8_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP8 ExtColorTempMode
 #define ParamLMG_CHP3_SP8_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP8_ExtColorTempMode)))
 // Profil 3 SP8 ExtMixPercent
@@ -2047,7 +2053,7 @@
 // Profil 3 SP9 Kelvin
 #define ParamLMG_CHP3_SP9_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP9_Kelvin)))
 // Profil 3 SP9 Brightness
-#define ParamLMG_CHP3_SP9_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP9_Brightness)))
+#define ParamLMG_CHP3_SP9_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP9_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP9 ExtColorTempMode
 #define ParamLMG_CHP3_SP9_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP9_ExtColorTempMode)))
 // Profil 3 SP9 ExtMixPercent
@@ -2071,7 +2077,7 @@
 // Profil 3 SP10 Kelvin
 #define ParamLMG_CHP3_SP10_Kelvin                    (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP3_SP10_Kelvin)))
 // Profil 3 SP10 Brightness
-#define ParamLMG_CHP3_SP10_Brightness                (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP10_Brightness)))
+#define ParamLMG_CHP3_SP10_Brightness                (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP3_SP10_Brightness), Float_Enc_IEEE754Single))
 // Profil 3 SP10 ExtColorTempMode
 #define ParamLMG_CHP3_SP10_ExtColorTempMode          (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP3_SP10_ExtColorTempMode)))
 // Profil 3 SP10 ExtMixPercent
@@ -2095,7 +2101,7 @@
 // Profil 4 SP1 Kelvin
 #define ParamLMG_CHP4_SP1_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP1_Kelvin)))
 // Profil 4 SP1 Brightness
-#define ParamLMG_CHP4_SP1_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP1_Brightness)))
+#define ParamLMG_CHP4_SP1_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP1_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP1 ExtColorTempMode
 #define ParamLMG_CHP4_SP1_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP1_ExtColorTempMode)))
 // Profil 4 SP1 ExtMixPercent
@@ -2119,7 +2125,7 @@
 // Profil 4 SP2 Kelvin
 #define ParamLMG_CHP4_SP2_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP2_Kelvin)))
 // Profil 4 SP2 Brightness
-#define ParamLMG_CHP4_SP2_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP2_Brightness)))
+#define ParamLMG_CHP4_SP2_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP2_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP2 ExtColorTempMode
 #define ParamLMG_CHP4_SP2_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP2_ExtColorTempMode)))
 // Profil 4 SP2 ExtMixPercent
@@ -2143,7 +2149,7 @@
 // Profil 4 SP3 Kelvin
 #define ParamLMG_CHP4_SP3_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP3_Kelvin)))
 // Profil 4 SP3 Brightness
-#define ParamLMG_CHP4_SP3_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP3_Brightness)))
+#define ParamLMG_CHP4_SP3_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP3_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP3 ExtColorTempMode
 #define ParamLMG_CHP4_SP3_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP3_ExtColorTempMode)))
 // Profil 4 SP3 ExtMixPercent
@@ -2167,7 +2173,7 @@
 // Profil 4 SP4 Kelvin
 #define ParamLMG_CHP4_SP4_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP4_Kelvin)))
 // Profil 4 SP4 Brightness
-#define ParamLMG_CHP4_SP4_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP4_Brightness)))
+#define ParamLMG_CHP4_SP4_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP4_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP4 ExtColorTempMode
 #define ParamLMG_CHP4_SP4_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP4_ExtColorTempMode)))
 // Profil 4 SP4 ExtMixPercent
@@ -2191,7 +2197,7 @@
 // Profil 4 SP5 Kelvin
 #define ParamLMG_CHP4_SP5_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP5_Kelvin)))
 // Profil 4 SP5 Brightness
-#define ParamLMG_CHP4_SP5_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP5_Brightness)))
+#define ParamLMG_CHP4_SP5_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP5_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP5 ExtColorTempMode
 #define ParamLMG_CHP4_SP5_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP5_ExtColorTempMode)))
 // Profil 4 SP5 ExtMixPercent
@@ -2215,7 +2221,7 @@
 // Profil 4 SP6 Kelvin
 #define ParamLMG_CHP4_SP6_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP6_Kelvin)))
 // Profil 4 SP6 Brightness
-#define ParamLMG_CHP4_SP6_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP6_Brightness)))
+#define ParamLMG_CHP4_SP6_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP6_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP6 ExtColorTempMode
 #define ParamLMG_CHP4_SP6_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP6_ExtColorTempMode)))
 // Profil 4 SP6 ExtMixPercent
@@ -2239,7 +2245,7 @@
 // Profil 4 SP7 Kelvin
 #define ParamLMG_CHP4_SP7_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP7_Kelvin)))
 // Profil 4 SP7 Brightness
-#define ParamLMG_CHP4_SP7_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP7_Brightness)))
+#define ParamLMG_CHP4_SP7_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP7_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP7 ExtColorTempMode
 #define ParamLMG_CHP4_SP7_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP7_ExtColorTempMode)))
 // Profil 4 SP7 ExtMixPercent
@@ -2263,7 +2269,7 @@
 // Profil 4 SP8 Kelvin
 #define ParamLMG_CHP4_SP8_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP8_Kelvin)))
 // Profil 4 SP8 Brightness
-#define ParamLMG_CHP4_SP8_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP8_Brightness)))
+#define ParamLMG_CHP4_SP8_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP8_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP8 ExtColorTempMode
 #define ParamLMG_CHP4_SP8_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP8_ExtColorTempMode)))
 // Profil 4 SP8 ExtMixPercent
@@ -2287,7 +2293,7 @@
 // Profil 4 SP9 Kelvin
 #define ParamLMG_CHP4_SP9_Kelvin                     (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP9_Kelvin)))
 // Profil 4 SP9 Brightness
-#define ParamLMG_CHP4_SP9_Brightness                 (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP9_Brightness)))
+#define ParamLMG_CHP4_SP9_Brightness                 (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP9_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP9 ExtColorTempMode
 #define ParamLMG_CHP4_SP9_ExtColorTempMode           (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP9_ExtColorTempMode)))
 // Profil 4 SP9 ExtMixPercent
@@ -2311,11 +2317,15 @@
 // Profil 4 SP10 Kelvin
 #define ParamLMG_CHP4_SP10_Kelvin                    (knx.paramWord(LMG_ParamCalcIndex(LMG_CHP4_SP10_Kelvin)))
 // Profil 4 SP10 Brightness
-#define ParamLMG_CHP4_SP10_Brightness                (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP10_Brightness)))
+#define ParamLMG_CHP4_SP10_Brightness                (knx.paramFloat(LMG_ParamCalcIndex(LMG_CHP4_SP10_Brightness), Float_Enc_IEEE754Single))
 // Profil 4 SP10 ExtColorTempMode
 #define ParamLMG_CHP4_SP10_ExtColorTempMode          (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP10_ExtColorTempMode)))
 // Profil 4 SP10 ExtMixPercent
 #define ParamLMG_CHP4_SP10_ExtMixPercent             (knx.paramByte(LMG_ParamCalcIndex(LMG_CHP4_SP10_ExtMixPercent)))
+// Helligkeit zusätzlich in 0,01-%-Schritten senden (DPT 8.010)
+#define ParamLMG_CHStatusBrightnessFineEnable        ((bool)(knx.paramByte(LMG_ParamCalcIndex(LMG_CHStatusBrightnessFineEnable)) & LMG_CHStatusBrightnessFineEnableMask))
+// Verlauf
+#define ParamLMG_CHTransitionCurve                   ((bool)(knx.paramByte(LMG_ParamCalcIndex(LMG_CHTransitionCurve)) & LMG_CHTransitionCurveMask))
 
 // deprecated
 #define LMG_KoOffset 403
@@ -2348,7 +2358,7 @@
 #define LMG_KoCHExtBrightnessLux 17
 #define LMG_KoCHExtColorTempKelvin 18
 #define LMG_KoCHExtColorTempScalar 19
-#define LMG_KoCHReserve1 20
+#define LMG_KoCHStatusBrightnessFine 20
 #define LMG_KoCHReserve2 21
 
 // LM %C%: Status-Soll-Helligkeit
@@ -2391,46 +2401,46 @@
 #define KoLMG_CHExtColorTempKelvin                (knx.getGroupObject(LMG_KoCalcNumber(LMG_KoCHExtColorTempKelvin)))
 // LM %C%: Externe Farbtemperatur (Skalar)
 #define KoLMG_CHExtColorTempScalar                (knx.getGroupObject(LMG_KoCalcNumber(LMG_KoCHExtColorTempScalar)))
-// reserved
-#define KoLMG_CHReserve1                          (knx.getGroupObject(LMG_KoCalcNumber(LMG_KoCHReserve1)))
+// LM %C%: Status-Soll-Helligkeit (0,01 %)
+#define KoLMG_CHStatusBrightnessFine              (knx.getGroupObject(LMG_KoCalcNumber(LMG_KoCHStatusBrightnessFine)))
 // reserved
 #define KoLMG_CHReserve2                          (knx.getGroupObject(LMG_KoCalcNumber(LMG_KoCHReserve2)))
 
-#define HUE_HUEBridgeMode                       15423      // 8 Bits, Bit 7-0
-#define HUE_HUEBridgeIP                         15424      // IP address, 4 Byte
-#define HUE_HUEResetAuth                        15449      // 1 Bit, Bit 7
+#define HUE_HUEBridgeMode                       17359      // 8 Bits, Bit 7-0
+#define HUE_HUEBridgeIP                         17360      // IP address, 4 Byte
+#define HUE_HUEResetAuth                        17385      // 1 Bit, Bit 7
 #define     HUE_HUEResetAuthMask 0x80
 #define     HUE_HUEResetAuthShift 7
-#define HUE_HUEShowConnectionStatus             15449      // 1 Bit, Bit 6
+#define HUE_HUEShowConnectionStatus             17385      // 1 Bit, Bit 6
 #define     HUE_HUEShowConnectionStatusMask 0x40
 #define     HUE_HUEShowConnectionStatusShift 6
-#define HUE_HUEPairingWindow                    15453      // uint8_t
-#define HUE_HUESwitchOnTransitionSec            16459      // uint8_t
-#define HUE_HUESwitchOffTransitionSec           16460      // uint8_t
-#define HUE_HUESoftOffRestore                   17136      // 1 Bit, Bit 6
+#define HUE_HUEPairingWindow                    17389      // uint8_t
+#define HUE_HUESwitchOnTransitionSec            18395      // uint8_t
+#define HUE_HUESwitchOffTransitionSec           18396      // uint8_t
+#define HUE_HUESoftOffRestore                   19072      // 1 Bit, Bit 6
 #define     HUE_HUESoftOffRestoreMask 0x40
 #define     HUE_HUESoftOffRestoreShift 6
-#define HUE_HUEChannelCount                     15452      // uint8_t
-#define HUE_HUEHueScene1RID                     16816      // char*, 40 Byte
+#define HUE_HUEChannelCount                     17388      // uint8_t
+#define HUE_HUEHueScene1RID                     18752      // char*, 40 Byte
 #define     HUE_HUEHueScene1RIDLength 40
-#define HUE_HUEHueScene2RID                     16856      // char*, 40 Byte
+#define HUE_HUEHueScene2RID                     18792      // char*, 40 Byte
 #define     HUE_HUEHueScene2RIDLength 40
-#define HUE_HUEHueScene3RID                     16896      // char*, 40 Byte
+#define HUE_HUEHueScene3RID                     18832      // char*, 40 Byte
 #define     HUE_HUEHueScene3RIDLength 40
-#define HUE_HUEHueScene4RID                     16936      // char*, 40 Byte
+#define HUE_HUEHueScene4RID                     18872      // char*, 40 Byte
 #define     HUE_HUEHueScene4RIDLength 40
-#define HUE_HUEHueScene5RID                     16976      // char*, 40 Byte
+#define HUE_HUEHueScene5RID                     18912      // char*, 40 Byte
 #define     HUE_HUEHueScene5RIDLength 40
-#define HUE_HUEHueScene6RID                     17016      // char*, 40 Byte
+#define HUE_HUEHueScene6RID                     18952      // char*, 40 Byte
 #define     HUE_HUEHueScene6RIDLength 40
-#define HUE_HUEHueScene7RID                     17056      // char*, 40 Byte
+#define HUE_HUEHueScene7RID                     18992      // char*, 40 Byte
 #define     HUE_HUEHueScene7RIDLength 40
-#define HUE_HUEHueScene8RID                     17096      // char*, 40 Byte
+#define HUE_HUEHueScene8RID                     19032      // char*, 40 Byte
 #define     HUE_HUEHueScene8RIDLength 40
-#define HUE_HUEScenesEnable                     17136      // 1 Bit, Bit 7
+#define HUE_HUEScenesEnable                     19072      // 1 Bit, Bit 7
 #define     HUE_HUEScenesEnableMask 0x80
 #define     HUE_HUEScenesEnableShift 7
-#define HUE_HUERelDimRepeatMs                   17137      // uint16_t
+#define HUE_HUERelDimRepeatMs                   19073      // uint16_t
 
 // Bridge Erkennung
 #define ParamHUE_HUEBridgeMode                       (knx.paramByte(HUE_HUEBridgeMode))
@@ -2490,7 +2500,7 @@
 #define HUE_ChannelCount 64
 
 // Parameter per channel
-#define HUE_ParamBlockOffset 17139
+#define HUE_ParamBlockOffset 19075
 #define HUE_ParamBlockSize 224
 #define HUE_ParamCalcIndex(index) (index + HUE_ParamBlockOffset + _channelIndex * HUE_ParamBlockSize)
 
@@ -3295,272 +3305,272 @@
 // Szene
 #define KoHUE_CHScene                             (knx.getGroupObject(HUE_KoCalcNumber(HUE_KoCHScene)))
 
-#define LOG_VisibleChannels                     31475      // uint8_t
-#define LOG_VacationKo                          31476      // 1 Bit, Bit 7
+#define LOG_VisibleChannels                     33411      // uint8_t
+#define LOG_VacationKo                          33412      // 1 Bit, Bit 7
 #define     LOG_VacationKoMask 0x80
 #define     LOG_VacationKoShift 7
-#define LOG_HolidayKo                           31476      // 1 Bit, Bit 6
+#define LOG_HolidayKo                           33412      // 1 Bit, Bit 6
 #define     LOG_HolidayKoMask 0x40
 #define     LOG_HolidayKoShift 6
-#define LOG_VacationRead                        31476      // 1 Bit, Bit 5
+#define LOG_VacationRead                        33412      // 1 Bit, Bit 5
 #define     LOG_VacationReadMask 0x20
 #define     LOG_VacationReadShift 5
-#define LOG_HolidaySend                         31476      // 1 Bit, Bit 4
+#define LOG_HolidaySend                         33412      // 1 Bit, Bit 4
 #define     LOG_HolidaySendMask 0x10
 #define     LOG_HolidaySendShift 4
-#define LOG_Neujahr                             31477      // 1 Bit, Bit 7
+#define LOG_Neujahr                             33413      // 1 Bit, Bit 7
 #define     LOG_NeujahrMask 0x80
 #define     LOG_NeujahrShift 7
-#define LOG_DreiKoenige                         31477      // 1 Bit, Bit 6
+#define LOG_DreiKoenige                         33413      // 1 Bit, Bit 6
 #define     LOG_DreiKoenigeMask 0x40
 #define     LOG_DreiKoenigeShift 6
-#define LOG_Weiberfastnacht                     31477      // 1 Bit, Bit 5
+#define LOG_Weiberfastnacht                     33413      // 1 Bit, Bit 5
 #define     LOG_WeiberfastnachtMask 0x20
 #define     LOG_WeiberfastnachtShift 5
-#define LOG_Rosenmontag                         31477      // 1 Bit, Bit 4
+#define LOG_Rosenmontag                         33413      // 1 Bit, Bit 4
 #define     LOG_RosenmontagMask 0x10
 #define     LOG_RosenmontagShift 4
-#define LOG_Fastnachtsdienstag                  31477      // 1 Bit, Bit 3
+#define LOG_Fastnachtsdienstag                  33413      // 1 Bit, Bit 3
 #define     LOG_FastnachtsdienstagMask 0x08
 #define     LOG_FastnachtsdienstagShift 3
-#define LOG_Aschermittwoch                      31477      // 1 Bit, Bit 2
+#define LOG_Aschermittwoch                      33413      // 1 Bit, Bit 2
 #define     LOG_AschermittwochMask 0x04
 #define     LOG_AschermittwochShift 2
-#define LOG_Frauentag                           31477      // 1 Bit, Bit 1
+#define LOG_Frauentag                           33413      // 1 Bit, Bit 1
 #define     LOG_FrauentagMask 0x02
 #define     LOG_FrauentagShift 1
-#define LOG_Gruendonnerstag                     31477      // 1 Bit, Bit 0
+#define LOG_Gruendonnerstag                     33413      // 1 Bit, Bit 0
 #define     LOG_GruendonnerstagMask 0x01
 #define     LOG_GruendonnerstagShift 0
-#define LOG_Karfreitag                          31478      // 1 Bit, Bit 7
+#define LOG_Karfreitag                          33414      // 1 Bit, Bit 7
 #define     LOG_KarfreitagMask 0x80
 #define     LOG_KarfreitagShift 7
-#define LOG_Ostersonntag                        31478      // 1 Bit, Bit 6
+#define LOG_Ostersonntag                        33414      // 1 Bit, Bit 6
 #define     LOG_OstersonntagMask 0x40
 #define     LOG_OstersonntagShift 6
-#define LOG_Ostermontag                         31478      // 1 Bit, Bit 5
+#define LOG_Ostermontag                         33414      // 1 Bit, Bit 5
 #define     LOG_OstermontagMask 0x20
 #define     LOG_OstermontagShift 5
-#define LOG_TagDerArbeit                        31478      // 1 Bit, Bit 4
+#define LOG_TagDerArbeit                        33414      // 1 Bit, Bit 4
 #define     LOG_TagDerArbeitMask 0x10
 #define     LOG_TagDerArbeitShift 4
-#define LOG_Himmelfahrt                         31478      // 1 Bit, Bit 3
+#define LOG_Himmelfahrt                         33414      // 1 Bit, Bit 3
 #define     LOG_HimmelfahrtMask 0x08
 #define     LOG_HimmelfahrtShift 3
-#define LOG_Pfingstsonntag                      31478      // 1 Bit, Bit 2
+#define LOG_Pfingstsonntag                      33414      // 1 Bit, Bit 2
 #define     LOG_PfingstsonntagMask 0x04
 #define     LOG_PfingstsonntagShift 2
-#define LOG_Pfingstmontag                       31478      // 1 Bit, Bit 1
+#define LOG_Pfingstmontag                       33414      // 1 Bit, Bit 1
 #define     LOG_PfingstmontagMask 0x02
 #define     LOG_PfingstmontagShift 1
-#define LOG_Fronleichnam                        31478      // 1 Bit, Bit 0
+#define LOG_Fronleichnam                        33414      // 1 Bit, Bit 0
 #define     LOG_FronleichnamMask 0x01
 #define     LOG_FronleichnamShift 0
-#define LOG_Friedensfest                        31479      // 1 Bit, Bit 7
+#define LOG_Friedensfest                        33415      // 1 Bit, Bit 7
 #define     LOG_FriedensfestMask 0x80
 #define     LOG_FriedensfestShift 7
-#define LOG_MariaHimmelfahrt                    31479      // 1 Bit, Bit 6
+#define LOG_MariaHimmelfahrt                    33415      // 1 Bit, Bit 6
 #define     LOG_MariaHimmelfahrtMask 0x40
 #define     LOG_MariaHimmelfahrtShift 6
-#define LOG_DeutscheEinheit                     31479      // 1 Bit, Bit 5
+#define LOG_DeutscheEinheit                     33415      // 1 Bit, Bit 5
 #define     LOG_DeutscheEinheitMask 0x20
 #define     LOG_DeutscheEinheitShift 5
-#define LOG_Reformationstag                     31479      // 1 Bit, Bit 4
+#define LOG_Reformationstag                     33415      // 1 Bit, Bit 4
 #define     LOG_ReformationstagMask 0x10
 #define     LOG_ReformationstagShift 4
-#define LOG_Allerheiligen                       31479      // 1 Bit, Bit 3
+#define LOG_Allerheiligen                       33415      // 1 Bit, Bit 3
 #define     LOG_AllerheiligenMask 0x08
 #define     LOG_AllerheiligenShift 3
-#define LOG_BussBettag                          31479      // 1 Bit, Bit 2
+#define LOG_BussBettag                          33415      // 1 Bit, Bit 2
 #define     LOG_BussBettagMask 0x04
 #define     LOG_BussBettagShift 2
-#define LOG_Advent1                             31479      // 1 Bit, Bit 1
+#define LOG_Advent1                             33415      // 1 Bit, Bit 1
 #define     LOG_Advent1Mask 0x02
 #define     LOG_Advent1Shift 1
-#define LOG_Advent2                             31479      // 1 Bit, Bit 0
+#define LOG_Advent2                             33415      // 1 Bit, Bit 0
 #define     LOG_Advent2Mask 0x01
 #define     LOG_Advent2Shift 0
-#define LOG_Advent3                             31480      // 1 Bit, Bit 7
+#define LOG_Advent3                             33416      // 1 Bit, Bit 7
 #define     LOG_Advent3Mask 0x80
 #define     LOG_Advent3Shift 7
-#define LOG_Advent4                             31480      // 1 Bit, Bit 6
+#define LOG_Advent4                             33416      // 1 Bit, Bit 6
 #define     LOG_Advent4Mask 0x40
 #define     LOG_Advent4Shift 6
-#define LOG_Heiligabend                         31480      // 1 Bit, Bit 5
+#define LOG_Heiligabend                         33416      // 1 Bit, Bit 5
 #define     LOG_HeiligabendMask 0x20
 #define     LOG_HeiligabendShift 5
-#define LOG_Weihnachtstag1                      31480      // 1 Bit, Bit 4
+#define LOG_Weihnachtstag1                      33416      // 1 Bit, Bit 4
 #define     LOG_Weihnachtstag1Mask 0x10
 #define     LOG_Weihnachtstag1Shift 4
-#define LOG_Weihnachtstag2                      31480      // 1 Bit, Bit 3
+#define LOG_Weihnachtstag2                      33416      // 1 Bit, Bit 3
 #define     LOG_Weihnachtstag2Mask 0x08
 #define     LOG_Weihnachtstag2Shift 3
-#define LOG_Silvester                           31480      // 1 Bit, Bit 2
+#define LOG_Silvester                           33416      // 1 Bit, Bit 2
 #define     LOG_SilvesterMask 0x04
 #define     LOG_SilvesterShift 2
-#define LOG_Nationalfeiertag                    31480      // 1 Bit, Bit 1
+#define LOG_Nationalfeiertag                    33416      // 1 Bit, Bit 1
 #define     LOG_NationalfeiertagMask 0x02
 #define     LOG_NationalfeiertagShift 1
-#define LOG_MariaEmpfaengnis                    31480      // 1 Bit, Bit 0
+#define LOG_MariaEmpfaengnis                    33416      // 1 Bit, Bit 0
 #define     LOG_MariaEmpfaengnisMask 0x01
 #define     LOG_MariaEmpfaengnisShift 0
-#define LOG_NationalfeiertagSchweiz             31481      // 1 Bit, Bit 7
+#define LOG_NationalfeiertagSchweiz             33417      // 1 Bit, Bit 7
 #define     LOG_NationalfeiertagSchweizMask 0x80
 #define     LOG_NationalfeiertagSchweizShift 7
-#define LOG_Totensonntag                        31481      // 1 Bit, Bit 6
+#define LOG_Totensonntag                        33417      // 1 Bit, Bit 6
 #define     LOG_TotensonntagMask 0x40
 #define     LOG_TotensonntagShift 6
-#define LOG_Weltkindertag                       31481      // 1 Bit, Bit 5
+#define LOG_Weltkindertag                       33417      // 1 Bit, Bit 5
 #define     LOG_WeltkindertagMask 0x20
 #define     LOG_WeltkindertagShift 5
-#define LOG_UserFormula1                        31482      // char*, 99 Byte
+#define LOG_UserFormula1                        33418      // char*, 99 Byte
 #define     LOG_UserFormula1Length 99
-#define LOG_UserFormula1Active                  31581      // 1 Bit, Bit 7
+#define LOG_UserFormula1Active                  33517      // 1 Bit, Bit 7
 #define     LOG_UserFormula1ActiveMask 0x80
 #define     LOG_UserFormula1ActiveShift 7
-#define LOG_UserFormula2                        31582      // char*, 99 Byte
+#define LOG_UserFormula2                        33518      // char*, 99 Byte
 #define     LOG_UserFormula2Length 99
-#define LOG_UserFormula2Active                  31681      // 1 Bit, Bit 7
+#define LOG_UserFormula2Active                  33617      // 1 Bit, Bit 7
 #define     LOG_UserFormula2ActiveMask 0x80
 #define     LOG_UserFormula2ActiveShift 7
-#define LOG_UserFormula3                        31682      // char*, 99 Byte
+#define LOG_UserFormula3                        33618      // char*, 99 Byte
 #define     LOG_UserFormula3Length 99
-#define LOG_UserFormula3Active                  31781      // 1 Bit, Bit 7
+#define LOG_UserFormula3Active                  33717      // 1 Bit, Bit 7
 #define     LOG_UserFormula3ActiveMask 0x80
 #define     LOG_UserFormula3ActiveShift 7
-#define LOG_UserFormula4                        31782      // char*, 99 Byte
+#define LOG_UserFormula4                        33718      // char*, 99 Byte
 #define     LOG_UserFormula4Length 99
-#define LOG_UserFormula4Active                  31881      // 1 Bit, Bit 7
+#define LOG_UserFormula4Active                  33817      // 1 Bit, Bit 7
 #define     LOG_UserFormula4ActiveMask 0x80
 #define     LOG_UserFormula4ActiveShift 7
-#define LOG_UserFormula5                        31882      // char*, 99 Byte
+#define LOG_UserFormula5                        33818      // char*, 99 Byte
 #define     LOG_UserFormula5Length 99
-#define LOG_UserFormula5Active                  31981      // 1 Bit, Bit 7
+#define LOG_UserFormula5Active                  33917      // 1 Bit, Bit 7
 #define     LOG_UserFormula5ActiveMask 0x80
 #define     LOG_UserFormula5ActiveShift 7
-#define LOG_UserFormula6                        31982      // char*, 99 Byte
+#define LOG_UserFormula6                        33918      // char*, 99 Byte
 #define     LOG_UserFormula6Length 99
-#define LOG_UserFormula6Active                  32081      // 1 Bit, Bit 7
+#define LOG_UserFormula6Active                  34017      // 1 Bit, Bit 7
 #define     LOG_UserFormula6ActiveMask 0x80
 #define     LOG_UserFormula6ActiveShift 7
-#define LOG_UserFormula7                        32082      // char*, 99 Byte
+#define LOG_UserFormula7                        34018      // char*, 99 Byte
 #define     LOG_UserFormula7Length 99
-#define LOG_UserFormula7Active                  32181      // 1 Bit, Bit 7
+#define LOG_UserFormula7Active                  34117      // 1 Bit, Bit 7
 #define     LOG_UserFormula7ActiveMask 0x80
 #define     LOG_UserFormula7ActiveShift 7
-#define LOG_UserFormula8                        32182      // char*, 99 Byte
+#define LOG_UserFormula8                        34118      // char*, 99 Byte
 #define     LOG_UserFormula8Length 99
-#define LOG_UserFormula8Active                  32281      // 1 Bit, Bit 7
+#define LOG_UserFormula8Active                  34217      // 1 Bit, Bit 7
 #define     LOG_UserFormula8ActiveMask 0x80
 #define     LOG_UserFormula8ActiveShift 7
-#define LOG_UserFormula9                        32282      // char*, 99 Byte
+#define LOG_UserFormula9                        34218      // char*, 99 Byte
 #define     LOG_UserFormula9Length 99
-#define LOG_UserFormula9Active                  32381      // 1 Bit, Bit 7
+#define LOG_UserFormula9Active                  34317      // 1 Bit, Bit 7
 #define     LOG_UserFormula9ActiveMask 0x80
 #define     LOG_UserFormula9ActiveShift 7
-#define LOG_UserFormula10                       32382      // char*, 99 Byte
+#define LOG_UserFormula10                       34318      // char*, 99 Byte
 #define     LOG_UserFormula10Length 99
-#define LOG_UserFormula10Active                 32481      // 1 Bit, Bit 7
+#define LOG_UserFormula10Active                 34417      // 1 Bit, Bit 7
 #define     LOG_UserFormula10ActiveMask 0x80
 #define     LOG_UserFormula10ActiveShift 7
-#define LOG_UserFormula11                       32482      // char*, 99 Byte
+#define LOG_UserFormula11                       34418      // char*, 99 Byte
 #define     LOG_UserFormula11Length 99
-#define LOG_UserFormula11Active                 32581      // 1 Bit, Bit 7
+#define LOG_UserFormula11Active                 34517      // 1 Bit, Bit 7
 #define     LOG_UserFormula11ActiveMask 0x80
 #define     LOG_UserFormula11ActiveShift 7
-#define LOG_UserFormula12                       32582      // char*, 99 Byte
+#define LOG_UserFormula12                       34518      // char*, 99 Byte
 #define     LOG_UserFormula12Length 99
-#define LOG_UserFormula12Active                 32681      // 1 Bit, Bit 7
+#define LOG_UserFormula12Active                 34617      // 1 Bit, Bit 7
 #define     LOG_UserFormula12ActiveMask 0x80
 #define     LOG_UserFormula12ActiveShift 7
-#define LOG_UserFormula13                       32682      // char*, 99 Byte
+#define LOG_UserFormula13                       34618      // char*, 99 Byte
 #define     LOG_UserFormula13Length 99
-#define LOG_UserFormula13Active                 32781      // 1 Bit, Bit 7
+#define LOG_UserFormula13Active                 34717      // 1 Bit, Bit 7
 #define     LOG_UserFormula13ActiveMask 0x80
 #define     LOG_UserFormula13ActiveShift 7
-#define LOG_UserFormula14                       32782      // char*, 99 Byte
+#define LOG_UserFormula14                       34718      // char*, 99 Byte
 #define     LOG_UserFormula14Length 99
-#define LOG_UserFormula14Active                 32881      // 1 Bit, Bit 7
+#define LOG_UserFormula14Active                 34817      // 1 Bit, Bit 7
 #define     LOG_UserFormula14ActiveMask 0x80
 #define     LOG_UserFormula14ActiveShift 7
-#define LOG_UserFormula15                       32882      // char*, 99 Byte
+#define LOG_UserFormula15                       34818      // char*, 99 Byte
 #define     LOG_UserFormula15Length 99
-#define LOG_UserFormula15Active                 32981      // 1 Bit, Bit 7
+#define LOG_UserFormula15Active                 34917      // 1 Bit, Bit 7
 #define     LOG_UserFormula15ActiveMask 0x80
 #define     LOG_UserFormula15ActiveShift 7
-#define LOG_UserFormula16                       32982      // char*, 99 Byte
+#define LOG_UserFormula16                       34918      // char*, 99 Byte
 #define     LOG_UserFormula16Length 99
-#define LOG_UserFormula16Active                 33081      // 1 Bit, Bit 7
+#define LOG_UserFormula16Active                 35017      // 1 Bit, Bit 7
 #define     LOG_UserFormula16ActiveMask 0x80
 #define     LOG_UserFormula16ActiveShift 7
-#define LOG_UserFormula17                       33082      // char*, 99 Byte
+#define LOG_UserFormula17                       35018      // char*, 99 Byte
 #define     LOG_UserFormula17Length 99
-#define LOG_UserFormula17Active                 33181      // 1 Bit, Bit 7
+#define LOG_UserFormula17Active                 35117      // 1 Bit, Bit 7
 #define     LOG_UserFormula17ActiveMask 0x80
 #define     LOG_UserFormula17ActiveShift 7
-#define LOG_UserFormula18                       33182      // char*, 99 Byte
+#define LOG_UserFormula18                       35118      // char*, 99 Byte
 #define     LOG_UserFormula18Length 99
-#define LOG_UserFormula18Active                 33281      // 1 Bit, Bit 7
+#define LOG_UserFormula18Active                 35217      // 1 Bit, Bit 7
 #define     LOG_UserFormula18ActiveMask 0x80
 #define     LOG_UserFormula18ActiveShift 7
-#define LOG_UserFormula19                       33282      // char*, 99 Byte
+#define LOG_UserFormula19                       35218      // char*, 99 Byte
 #define     LOG_UserFormula19Length 99
-#define LOG_UserFormula19Active                 33381      // 1 Bit, Bit 7
+#define LOG_UserFormula19Active                 35317      // 1 Bit, Bit 7
 #define     LOG_UserFormula19ActiveMask 0x80
 #define     LOG_UserFormula19ActiveShift 7
-#define LOG_UserFormula20                       33382      // char*, 99 Byte
+#define LOG_UserFormula20                       35318      // char*, 99 Byte
 #define     LOG_UserFormula20Length 99
-#define LOG_UserFormula20Active                 33481      // 1 Bit, Bit 7
+#define LOG_UserFormula20Active                 35417      // 1 Bit, Bit 7
 #define     LOG_UserFormula20ActiveMask 0x80
 #define     LOG_UserFormula20ActiveShift 7
-#define LOG_UserFormula21                       33482      // char*, 99 Byte
+#define LOG_UserFormula21                       35418      // char*, 99 Byte
 #define     LOG_UserFormula21Length 99
-#define LOG_UserFormula21Active                 33581      // 1 Bit, Bit 7
+#define LOG_UserFormula21Active                 35517      // 1 Bit, Bit 7
 #define     LOG_UserFormula21ActiveMask 0x80
 #define     LOG_UserFormula21ActiveShift 7
-#define LOG_UserFormula22                       33582      // char*, 99 Byte
+#define LOG_UserFormula22                       35518      // char*, 99 Byte
 #define     LOG_UserFormula22Length 99
-#define LOG_UserFormula22Active                 33681      // 1 Bit, Bit 7
+#define LOG_UserFormula22Active                 35617      // 1 Bit, Bit 7
 #define     LOG_UserFormula22ActiveMask 0x80
 #define     LOG_UserFormula22ActiveShift 7
-#define LOG_UserFormula23                       33682      // char*, 99 Byte
+#define LOG_UserFormula23                       35618      // char*, 99 Byte
 #define     LOG_UserFormula23Length 99
-#define LOG_UserFormula23Active                 33781      // 1 Bit, Bit 7
+#define LOG_UserFormula23Active                 35717      // 1 Bit, Bit 7
 #define     LOG_UserFormula23ActiveMask 0x80
 #define     LOG_UserFormula23ActiveShift 7
-#define LOG_UserFormula24                       33782      // char*, 99 Byte
+#define LOG_UserFormula24                       35718      // char*, 99 Byte
 #define     LOG_UserFormula24Length 99
-#define LOG_UserFormula24Active                 33881      // 1 Bit, Bit 7
+#define LOG_UserFormula24Active                 35817      // 1 Bit, Bit 7
 #define     LOG_UserFormula24ActiveMask 0x80
 #define     LOG_UserFormula24ActiveShift 7
-#define LOG_UserFormula25                       33882      // char*, 99 Byte
+#define LOG_UserFormula25                       35818      // char*, 99 Byte
 #define     LOG_UserFormula25Length 99
-#define LOG_UserFormula25Active                 33981      // 1 Bit, Bit 7
+#define LOG_UserFormula25Active                 35917      // 1 Bit, Bit 7
 #define     LOG_UserFormula25ActiveMask 0x80
 #define     LOG_UserFormula25ActiveShift 7
-#define LOG_UserFormula26                       33982      // char*, 99 Byte
+#define LOG_UserFormula26                       35918      // char*, 99 Byte
 #define     LOG_UserFormula26Length 99
-#define LOG_UserFormula26Active                 34081      // 1 Bit, Bit 7
+#define LOG_UserFormula26Active                 36017      // 1 Bit, Bit 7
 #define     LOG_UserFormula26ActiveMask 0x80
 #define     LOG_UserFormula26ActiveShift 7
-#define LOG_UserFormula27                       34082      // char*, 99 Byte
+#define LOG_UserFormula27                       36018      // char*, 99 Byte
 #define     LOG_UserFormula27Length 99
-#define LOG_UserFormula27Active                 34181      // 1 Bit, Bit 7
+#define LOG_UserFormula27Active                 36117      // 1 Bit, Bit 7
 #define     LOG_UserFormula27ActiveMask 0x80
 #define     LOG_UserFormula27ActiveShift 7
-#define LOG_UserFormula28                       34182      // char*, 99 Byte
+#define LOG_UserFormula28                       36118      // char*, 99 Byte
 #define     LOG_UserFormula28Length 99
-#define LOG_UserFormula28Active                 34281      // 1 Bit, Bit 7
+#define LOG_UserFormula28Active                 36217      // 1 Bit, Bit 7
 #define     LOG_UserFormula28ActiveMask 0x80
 #define     LOG_UserFormula28ActiveShift 7
-#define LOG_UserFormula29                       34282      // char*, 99 Byte
+#define LOG_UserFormula29                       36218      // char*, 99 Byte
 #define     LOG_UserFormula29Length 99
-#define LOG_UserFormula29Active                 34381      // 1 Bit, Bit 7
+#define LOG_UserFormula29Active                 36317      // 1 Bit, Bit 7
 #define     LOG_UserFormula29ActiveMask 0x80
 #define     LOG_UserFormula29ActiveShift 7
-#define LOG_UserFormula30                       34382      // char*, 99 Byte
+#define LOG_UserFormula30                       36318      // char*, 99 Byte
 #define     LOG_UserFormula30Length 99
-#define LOG_UserFormula30Active                 34481      // 1 Bit, Bit 7
+#define LOG_UserFormula30Active                 36417      // 1 Bit, Bit 7
 #define     LOG_UserFormula30ActiveMask 0x80
 #define     LOG_UserFormula30ActiveShift 7
 
@@ -3809,7 +3819,7 @@
 #define LOG_ChannelCount 50
 
 // Parameter per channel
-#define LOG_ParamBlockOffset 34482
+#define LOG_ParamBlockOffset 36418
 #define LOG_ParamBlockSize 89
 #define LOG_ParamCalcIndex(index) (index + LOG_ParamBlockOffset + _channelIndex * LOG_ParamBlockSize)
 
@@ -5717,7 +5727,7 @@
 #define FCB_ChannelCount 15
 
 // Parameter per channel
-#define FCB_ParamBlockOffset 38932
+#define FCB_ParamBlockOffset 40868
 #define FCB_ParamBlockSize 81
 #define FCB_ParamCalcIndex(index) (index + FCB_ParamBlockOffset + _channelIndex * FCB_ParamBlockSize)
 
